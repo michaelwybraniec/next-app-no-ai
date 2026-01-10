@@ -15,12 +15,18 @@ const homeIcon = (
 
 export default function PageLayout({ children }: PageLayoutProps) {
   return (
-    <div className="flex flex-col relative" style={{ minHeight: '100vh', background: 'transparent' }}>
+    <div className="flex flex-col" style={{ minHeight: '100vh', background: 'transparent' }}>
       <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)] border-b border-transparent">
         <div className="container mx-auto px-4 py-4">
           <nav className="flex items-center justify-between">
-            <Link href="/" className="text-xl font-semibold" style={{ color: 'var(--foreground)' }}>
-              Zencoder
+            <Link href="/" className="flex items-center gap-3">
+              <span className="text-xl font-semibold" style={{ color: 'var(--foreground)' }}>
+                Zendecoder
+              </span>
+              <span className="text-xs text-secondary" style={{ opacity: 0.6 }}>|</span>
+              <span className="text-sm text-secondary font-normal" style={{ opacity: 0.8 }}>
+                Decoding Technology Architecture and Dependencies
+              </span>
             </Link>
             <div className="flex gap-6 flex-wrap">
               <NavLink href="/" icon={homeIcon}>
