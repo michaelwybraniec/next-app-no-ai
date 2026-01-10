@@ -1,6 +1,6 @@
 # Task ID: 3.2
 # Title: Error Boundary - 5 minutes
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: low
 # Owner: Dev Team
 # Estimated Effort: 5 minutes
