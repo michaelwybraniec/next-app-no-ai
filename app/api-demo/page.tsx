@@ -72,7 +72,7 @@ export default async function ApiDemoPage() {
       
       <div className="card-purple mb-8">
         <p className="text-sm mb-2">
-          <strong>What's happening:</strong> This Server Component fetches data from{' '}
+          <strong>What&apos;s happening:</strong> This Server Component fetches data from{' '}
           <code className="px-1 rounded opacity-80">/api/hello</code>{' '}
           which is a serverless function.
         </p>

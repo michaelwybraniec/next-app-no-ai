@@ -25,7 +25,7 @@ export default function HomePage() {
 
       <div className="card-success mb-8">
         <p className="text-sm mb-2">
-          <strong>What's happening:</strong> This application demonstrates key Next.js 16.1.1 features and best practices.
+          <strong>What&apos;s happening:</strong> This application demonstrates key Next.js 16.1.1 features and best practices.
           Each page is self-explanatory and shows different capabilities.
         </p>
         <ul className="text-sm space-y-1 list-disc list-inside">
