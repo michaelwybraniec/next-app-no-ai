@@ -26,24 +26,6 @@
     }
   }
 
-  /* Glass highlight effect - subtle top edge */
-  .card::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, 
-      transparent 0%, 
-      rgba(255, 255, 255, 0.3) 20%, 
-      rgba(255, 255, 255, 0.4) 50%, 
-      rgba(255, 255, 255, 0.3) 80%, 
-      transparent 100%);
-    pointer-events: none;
-    opacity: 0.5;
-    z-index: 1;
-  }
 
   /* Outline Card Variant */
   .card-outline {
@@ -61,12 +43,14 @@
     opacity: 0.9;
   }
 
-  /* Colored Card Variants - Transparent only */
+  /* Colored Card Variants - Minimalistic */
   .card-info,
   .card-success,
   .card-warning,
   .card-purple,
   .card-indigo {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: none;
     box-shadow: none;
     border-radius: 1rem;
