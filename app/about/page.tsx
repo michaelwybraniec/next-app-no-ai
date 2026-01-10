@@ -15,7 +15,7 @@
 export default function AboutPage() {
   return (
     <div className="container mx-auto max-w-3xl px-8 py-16">
-      <h1 className="text-4xl font-semibold text-black dark:text-zinc-50 mb-4">
+      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
         About Me
       </h1>
       
@@ -27,9 +27,9 @@ export default function AboutPage() {
         </p>
       </div>
       
-      <div className="space-y-6 text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
+      <div className="space-y-6 text-lg leading-relaxed" style={{ color: 'var(--card-text-secondary)' }}>
         <section>
-          <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-3">
+          <h2 className="text-2xl font-semibold mb-3" style={{ color: 'var(--foreground)' }}>
             Michael
           </h2>
           <p>
@@ -41,7 +41,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-3">
+          <h2 className="text-2xl font-semibold mb-3" style={{ color: 'var(--foreground)' }}>
             AWP (Agentic Workflow Protocol)
           </h2>
           <p>
@@ -59,7 +59,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-3">
+          <h2 className="text-2xl font-semibold mb-3" style={{ color: 'var(--foreground)' }}>
             ONE-FRONT.COM
           </h2>
           <p>

@@ -37,12 +37,12 @@ import InteractiveCounter from '@/components/InteractiveCounter';
 export default function ClientDemoPage() {
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="text-4xl font-semibold text-black dark:text-zinc-50 mb-4">
+      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
         Client Components Demo
       </h1>
-      <p className="text-lg text-zinc-700 dark:text-zinc-300 mb-8">
+      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
         This page demonstrates when and why you need{' '}
-        <code className="bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded">
+        <code className="px-2 py-1 rounded" style={{ background: 'var(--code-bg)' }}>
           'use client'
         </code>{' '}
         in Next.js App Router.
@@ -55,7 +55,7 @@ export default function ClientDemoPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="card-outline p-4">
-              <h3 className="font-semibold text-green-600 dark:text-green-400 mb-2">
+              <h3 className="font-semibold mb-2" style={{ color: 'var(--success-text)' }}>
                 Server Components (Default)
               </h3>
               <ul className="text-sm text-secondary space-y-1 list-disc list-inside">
@@ -68,7 +68,7 @@ export default function ClientDemoPage() {
               </ul>
             </div>
             <div className="card-outline p-4">
-              <h3 className="font-semibold text-blue-600 dark:text-blue-400 mb-2">
+              <h3 className="font-semibold mb-2" style={{ color: 'var(--info-text)' }}>
                 Client Components ('use client')
               </h3>
               <ul className="text-sm text-secondary space-y-1 list-disc list-inside">
@@ -84,12 +84,12 @@ export default function ClientDemoPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-4">
+          <h2 className="text-2xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
             Interactive Example
           </h2>
-          <p className="text-zinc-700 dark:text-zinc-300 mb-4">
+          <p className="mb-4" style={{ color: 'var(--card-text-secondary)' }}>
             The counter below requires{' '}
-            <code className="bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded">
+            <code className="px-2 py-1 rounded" style={{ background: 'var(--code-bg)' }}>
               'use client'
             </code>{' '}
             because it uses:
@@ -103,12 +103,12 @@ export default function ClientDemoPage() {
           </h2>
           <div className="space-y-3">
             <div className="flex items-start gap-3">
-              <span className="text-green-600 dark:text-green-400 font-bold">✓</span>
+              <span className="font-bold" style={{ color: 'var(--success-text)' }}>✓</span>
               <div>
-                <strong className="text-black dark:text-zinc-50">
+                <strong style={{ color: 'var(--foreground)' }}>
                   Interactive Components:
                 </strong>
-                <p className="text-sm text-zinc-700 dark:text-zinc-300">
+                <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
                   Buttons, forms, counters, dropdowns that respond to user input
                 </p>
               </div>
@@ -166,14 +166,14 @@ export default function ClientDemoPage() {
           </h2>
           <ul className="space-y-2">
             <li className="flex items-start gap-2">
-              <span className="text-yellow-600 dark:text-yellow-400">→</span>
+              <span style={{ color: 'var(--warning-text)' }}>→</span>
               <span>
                 <strong>Default to Server Components:</strong> Most components
                 should be Server Components for better performance
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-yellow-600 dark:text-yellow-400">→</span>
+              <span style={{ color: 'var(--warning-text)' }}>→</span>
               <span>
                 <strong>Use 'use client' only when needed:</strong> Mark
                 components as Client Components only when they require
@@ -181,14 +181,14 @@ export default function ClientDemoPage() {
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-yellow-600 dark:text-yellow-400">→</span>
+              <span style={{ color: 'var(--warning-text)' }}>→</span>
               <span>
                 <strong>Keep Client Components small:</strong> Create focused,
                 reusable Client Components and compose them in Server Components
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-yellow-600 dark:text-yellow-400">→</span>
+              <span style={{ color: 'var(--warning-text)' }}>→</span>
               <span>
                 <strong>Place 'use client' at the top:</strong> The directive
                 must be the first line in the file

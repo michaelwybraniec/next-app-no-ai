@@ -1,36 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
   
-  /* Card Tokens - Matte Glass Effect */
-  --card-bg: rgba(255, 255, 255, 0.75);
-  --card-bg-hover: rgba(255, 255, 255, 0.85);
-  --card-border: rgba(0, 0, 0, 0.15);
-  --card-text: #171717;
-  --card-text-secondary: #525252;
+  --card-bg: rgba(24, 24, 27, 0.75);
+  --card-bg-hover: rgba(24, 24, 27, 0.85);
+  --card-border: rgba(255, 255, 255, 0.15);
+  --card-text: #ededed;
+  --card-text-secondary: #a1a1aa;
   
-  /* Info Card Tokens (blue, green, yellow, purple, indigo) */
-  --info-bg: rgba(59, 130, 246, 0.15);
-  --info-border: rgba(59, 130, 246, 0.4);
-  --info-text: #1e40af;
+  --info-bg: rgba(59, 130, 246, 0.2);
+  --info-border: rgba(59, 130, 246, 0.5);
+  --info-text: #93c5fd;
   
-  --success-bg: rgba(34, 197, 94, 0.15);
-  --success-border: rgba(34, 197, 94, 0.4);
-  --success-text: #166534;
+  --success-bg: rgba(34, 197, 94, 0.2);
+  --success-border: rgba(34, 197, 94, 0.5);
+  --success-text: #86efac;
   
-  --warning-bg: rgba(234, 179, 8, 0.15);
-  --warning-border: rgba(234, 179, 8, 0.4);
-  --warning-text: #854d0e;
+  --warning-bg: rgba(234, 179, 8, 0.2);
+  --warning-border: rgba(234, 179, 8, 0.5);
+  --warning-text: #fde047;
   
-  --purple-bg: rgba(168, 85, 247, 0.15);
-  --purple-border: rgba(168, 85, 247, 0.4);
-  --purple-text: #6b21a8;
+  --purple-bg: rgba(168, 85, 247, 0.2);
+  --purple-border: rgba(168, 85, 247, 0.5);
+  --purple-text: #c084fc;
   
-  --indigo-bg: rgba(99, 102, 241, 0.15);
-  --indigo-border: rgba(99, 102, 241, 0.4);
-  --indigo-text: #4338ca;
+  --indigo-bg: rgba(99, 102, 241, 0.2);
+  --indigo-border: rgba(99, 102, 241, 0.5);
+  --indigo-text: #a5b4fc;
+  
+  --nav-text: #a1a1aa;
+  --nav-text-hover: #ededed;
+  --button-bg: #18181b;
+  --button-text: #ededed;
+  --link-color: #60a5fa;
+  --code-bg: rgba(255, 255, 255, 0.1);
+  --code-text: var(--foreground);
+  --loading-spinner: #ededed;
 }
 
 @theme inline {
@@ -40,38 +47,38 @@
   --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    
-    /* Card Tokens - Dark Mode - Matte Glass Effect */
-    --card-bg: rgba(24, 24, 27, 0.75);
-    --card-bg-hover: rgba(24, 24, 27, 0.85);
-    --card-border: rgba(255, 255, 255, 0.15);
-    --card-text: #ededed;
-    --card-text-secondary: #a1a1aa;
-    
-    /* Info Card Tokens - Dark Mode */
-    --info-bg: rgba(59, 130, 246, 0.2);
-    --info-border: rgba(59, 130, 246, 0.5);
-    --info-text: #93c5fd;
-    
-    --success-bg: rgba(34, 197, 94, 0.2);
-    --success-border: rgba(34, 197, 94, 0.5);
-    --success-text: #86efac;
-    
-    --warning-bg: rgba(234, 179, 8, 0.2);
-    --warning-border: rgba(234, 179, 8, 0.5);
-    --warning-text: #fde047;
-    
-    --purple-bg: rgba(168, 85, 247, 0.2);
-    --purple-border: rgba(168, 85, 247, 0.5);
-    --purple-text: #c084fc;
-    
-    --indigo-bg: rgba(99, 102, 241, 0.2);
-    --indigo-border: rgba(99, 102, 241, 0.5);
-    --indigo-text: #a5b4fc;
+    --background: #ffffff;
+    --foreground: #171717;
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --card-bg-hover: rgba(255, 255, 255, 0.85);
+    --card-border: rgba(0, 0, 0, 0.15);
+    --card-text: #171717;
+    --card-text-secondary: #525252;
+    --info-bg: rgba(59, 130, 246, 0.15);
+    --info-border: rgba(59, 130, 246, 0.4);
+    --info-text: #1e40af;
+    --success-bg: rgba(34, 197, 94, 0.15);
+    --success-border: rgba(34, 197, 94, 0.4);
+    --success-text: #166534;
+    --warning-bg: rgba(234, 179, 8, 0.15);
+    --warning-border: rgba(234, 179, 8, 0.4);
+    --warning-text: #854d0e;
+    --purple-bg: rgba(168, 85, 247, 0.15);
+    --purple-border: rgba(168, 85, 247, 0.4);
+    --purple-text: #6b21a8;
+    --indigo-bg: rgba(99, 102, 241, 0.15);
+    --indigo-border: rgba(99, 102, 241, 0.4);
+    --indigo-text: #4338ca;
+    --nav-text: #525252;
+    --nav-text-hover: #171717;
+    --button-bg: #f4f4f5;
+    --button-text: #171717;
+    --link-color: #2563eb;
+    --code-bg: rgba(0, 0, 0, 0.05);
+    --code-text: var(--foreground);
+    --loading-spinner: #171717;
   }
 }
 
@@ -141,25 +148,25 @@ body::before {
   width: 100%;
   height: 100%;
   background-image: 
-    linear-gradient(45deg, rgba(0, 0, 0, 0.15) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(0, 0, 0, 0.15) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.15) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.15) 75%);
+    linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%);
   background-size: 30px 30px;
   background-position: 0 0, 0 15px, 15px -15px, -15px 0px;
-  opacity: 0.6;
+  opacity: 0.7;
   pointer-events: none;
   z-index: 0;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   body::before {
     background-image: 
-      linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
-      linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
-      linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%);
-    opacity: 0.7;
+      linear-gradient(45deg, rgba(0, 0, 0, 0.15) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(0, 0, 0, 0.15) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.15) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.15) 75%);
+    opacity: 0.6;
   }
 }
 
@@ -189,9 +196,9 @@ body::before {
   height: 1px;
   background: linear-gradient(90deg, 
     transparent 0%, 
-    rgba(255, 255, 255, 0.6) 20%, 
-    rgba(255, 255, 255, 0.8) 50%, 
-    rgba(255, 255, 255, 0.6) 80%, 
+    rgba(255, 255, 255, 0.3) 20%, 
+    rgba(255, 255, 255, 0.4) 50%, 
+    rgba(255, 255, 255, 0.3) 80%, 
     transparent 100%);
   pointer-events: none;
   opacity: 0.5;
@@ -205,27 +212,26 @@ body::before {
   right: 0;
   bottom: 0;
   background: linear-gradient(135deg, 
-    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 0%, 
     transparent 50%);
   pointer-events: none;
   opacity: 0.3;
   border-radius: 1rem;
 }
 
-
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   .card::before {
     background: linear-gradient(90deg, 
       transparent 0%, 
-      rgba(255, 255, 255, 0.3) 20%, 
-      rgba(255, 255, 255, 0.4) 50%, 
-      rgba(255, 255, 255, 0.3) 80%, 
+      rgba(255, 255, 255, 0.6) 20%, 
+      rgba(255, 255, 255, 0.8) 50%, 
+      rgba(255, 255, 255, 0.6) 80%, 
       transparent 100%);
   }
   
   .card::after {
     background: linear-gradient(135deg, 
-      rgba(255, 255, 255, 0.05) 0%, 
+      rgba(255, 255, 255, 0.1) 0%, 
       transparent 50%);
   }
 }
@@ -415,14 +421,15 @@ code, pre, kbd, samp {
 }
 
 code {
-  background: rgba(0, 0, 0, 0.05);
+  background: var(--code-bg);
+  color: var(--code-text);
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
   font-weight: var(--weight-medium);
 }
 
 pre {
-  background: rgba(0, 0, 0, 0.05);
+  background: var(--code-bg);
   padding: 1rem;
   border-radius: 0.5rem;
   overflow-x: auto;
@@ -434,15 +441,6 @@ pre code {
   padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  code {
-    background: rgba(255, 255, 255, 0.1);
-  }
-  
-  pre {
-    background: rgba(255, 255, 255, 0.05);
-  }
-}
 
 a {
   color: inherit;

@@ -37,7 +37,7 @@ export default async function PostPage({
   
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="text-4xl font-semibold text-black dark:text-zinc-50 mb-4">
+      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
         Post: {slug}
       </h1>
       
@@ -97,7 +97,7 @@ export default async function PostPage({
 }`}
                 </pre>
               </div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2">
+              <p className="text-sm mt-2" style={{ color: 'var(--card-text-secondary)' }}>
                 Note: In Next.js 15+, params is a Promise - must await it
               </p>
             </div>

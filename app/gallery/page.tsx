@@ -36,7 +36,7 @@ import Image from 'next/image';
 export default function GalleryPage() {
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="text-4xl font-semibold text-black dark:text-zinc-50 mb-4">
+      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
         Image Optimization Gallery
       </h1>
       
@@ -62,9 +62,9 @@ export default function GalleryPage() {
             width={400}
             height={200}
             priority
-            className="dark:invert"
+            className="invert"
           />
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
             Priority image (loads immediately)
           </p>
         </div>
@@ -74,9 +74,9 @@ export default function GalleryPage() {
             alt="Vercel Logo"
             width={400}
             height={200}
-            className="dark:invert"
+            className="invert"
           />
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
             Lazy-loaded image (loads when scrolled into view)
           </p>
         </div>

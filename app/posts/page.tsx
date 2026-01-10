@@ -33,7 +33,7 @@ export default function PostsPage() {
   
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="text-4xl font-semibold text-black dark:text-zinc-50 mb-4">
+      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
         Dynamic Routing Demo
       </h1>
       

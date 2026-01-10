@@ -15,10 +15,10 @@ export default function HomePage() {
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
       <div className="text-center mb-12">
-        <h1 className="text-5xl font-semibold text-black dark:text-zinc-50 mb-4">
+        <h1 className="text-5xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
           Welcome to Zencoder!
         </h1>
-        <p className="text-xl text-zinc-700 dark:text-zinc-300 mb-8">
+        <p className="text-xl mb-8" style={{ color: 'var(--card-text-secondary)' }}>
           A Next.js 16.1.1 Demo App showcasing modern web development features
         </p>
       </div>

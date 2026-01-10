@@ -65,7 +65,7 @@ export default async function ApiDemoPage() {
   
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="text-4xl font-semibold text-black dark:text-zinc-50 mb-4">
+      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
         API Routes Demo
       </h1>
       
@@ -153,23 +153,23 @@ export default async function Page() {
           </h2>
           <ul className="space-y-2">
             <li className="flex items-start gap-2">
-              <span className="text-yellow-600 dark:text-yellow-400">✓</span>
+              <span style={{ color: 'var(--warning-text)' }}>✓</span>
               <span><strong>Zero Configuration:</strong> No need to set up separate API server</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-yellow-600 dark:text-yellow-400">✓</span>
+              <span style={{ color: 'var(--warning-text)' }}>✓</span>
               <span><strong>Serverless:</strong> Automatically scales, pay per use</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-yellow-600 dark:text-yellow-400">✓</span>
+              <span style={{ color: 'var(--warning-text)' }}>✓</span>
               <span><strong>Type-Safe:</strong> Full TypeScript support</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-yellow-600 dark:text-yellow-400">✓</span>
+              <span style={{ color: 'var(--warning-text)' }}>✓</span>
               <span><strong>Same Origin:</strong> No CORS issues</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-yellow-600 dark:text-yellow-400">✓</span>
+              <span style={{ color: 'var(--warning-text)' }}>✓</span>
               <span><strong>Environment Access:</strong> Can use server-side env variables</span>
             </li>
           </ul>
