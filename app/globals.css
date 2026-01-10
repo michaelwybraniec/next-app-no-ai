@@ -4,8 +4,8 @@
   --background: #0a0a0a;
   --foreground: #ededed;
   
-  --card-bg: rgba(24, 24, 27, 0.75);
-  --card-bg-hover: rgba(24, 24, 27, 0.85);
+  --card-bg: rgba(24, 24, 27, 0.5);
+  --card-bg-hover: rgba(24, 24, 27, 0.6);
   --card-border: rgba(255, 255, 255, 0.15);
   --card-text: #ededed;
   --card-text-secondary: #a1a1aa;
@@ -179,8 +179,8 @@ body::before {
 /* Card Base Styles - Matte Glass Effect */
 .card {
   background: var(--card-bg) !important;
-  backdrop-filter: blur(40px) saturate(120%) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(120%) !important;
+  backdrop-filter: blur(60px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(60px) saturate(180%) !important;
   border: none !important;
   box-shadow: none !important;
   color: var(--card-text) !important;
@@ -190,6 +190,7 @@ body::before {
   position: relative;
   overflow: hidden;
   z-index: 1;
+  will-change: backdrop-filter;
 }
 
 /* Liquid glass highlight effect */

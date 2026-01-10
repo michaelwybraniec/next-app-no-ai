@@ -1,9 +1,17 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import NavLink from "./NavLink";
 
 interface PageLayoutProps {
   children: ReactNode;
 }
+
+const homeIcon = (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+  </svg>
+);
 
 export default function PageLayout({ children }: PageLayoutProps) {
   return (
@@ -15,28 +23,24 @@ export default function PageLayout({ children }: PageLayoutProps) {
               Zencoder
             </Link>
             <div className="flex gap-6 flex-wrap">
-              <Link href="/" style={{ color: 'var(--nav-text)' }} className="hover:opacity-70 transition-opacity flex items-center gap-1">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                </svg>
+              <NavLink href="/" icon={homeIcon}>
                 Home
-              </Link>
-              <Link href="/about" style={{ color: 'var(--nav-text)' }} className="hover:opacity-70 transition-opacity">
+              </NavLink>
+              <NavLink href="/about">
                 About
-              </Link>
-              <Link href="/gallery" style={{ color: 'var(--nav-text)' }} className="hover:opacity-70 transition-opacity">
+              </NavLink>
+              <NavLink href="/gallery">
                 Gallery
-              </Link>
-              <Link href="/api-demo" style={{ color: 'var(--nav-text)' }} className="hover:opacity-70 transition-opacity">
+              </NavLink>
+              <NavLink href="/api-demo">
                 API
-              </Link>
-              <Link href="/posts" style={{ color: 'var(--nav-text)' }} className="hover:opacity-70 transition-opacity">
+              </NavLink>
+              <NavLink href="/posts">
                 Posts
-              </Link>
-              <Link href="/client-demo" style={{ color: 'var(--nav-text)' }} className="hover:opacity-70 transition-opacity">
+              </NavLink>
+              <NavLink href="/client-demo">
                 Client
-              </Link>
+              </NavLink>
             </div>
           </nav>
         </div>
