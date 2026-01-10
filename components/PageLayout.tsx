@@ -7,7 +7,7 @@ interface PageLayoutProps {
 
 export default function PageLayout({ children }: PageLayoutProps) {
   return (
-    <div className="flex flex-col relative z-10 min-h-screen" style={{ background: 'transparent' }}>
+    <div className="flex flex-col relative z-10" style={{ minHeight: '100vh', background: 'transparent' }}>
       <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)] border-b border-transparent">
         <div className="container mx-auto px-4 py-4">
           <nav className="flex items-center justify-between">
@@ -38,9 +38,9 @@ export default function PageLayout({ children }: PageLayoutProps) {
         </div>
       </header>
 
-      <main className="flex-1 pt-[73px] pb-0">{children}</main>
+      <main className="flex-1 pt-[73px]">{children}</main>
 
-      <footer className="mt-auto backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)] border-t border-transparent py-6 text-center">
+      <footer className="backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)] border-t border-transparent py-6 text-center">
         <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
           &copy; 2024 ONE-FRONT.COM
         </p>

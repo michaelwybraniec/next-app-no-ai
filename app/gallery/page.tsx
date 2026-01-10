@@ -75,9 +75,10 @@ export default function GalleryPage() {
             width={400}
             height={200}
             className="invert"
+            loading="lazy"
           />
           <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
-            Lazy-loaded image (loads when scrolled into view)
+            Lazy-loaded image (loads when scrolled into view) - Check Network tab to see it load on scroll
           </p>
         </div>
       </div>
