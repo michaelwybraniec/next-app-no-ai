@@ -188,7 +188,16 @@ body::before {
   }
 }
 
-/* Card Base Styles - Matte Glass Effect */
+/* Card Base Styles - Glass Morphism Effect
+ * 
+ * Stacking Context Architecture:
+ * - body::before: Background pattern (z-index: 0, position: fixed)
+ * - Cards: Can blur body::before because PageLayout has no z-index isolation
+ * - Header/Footer: Fixed positioning with z-50, always on top
+ * 
+ * backdrop-filter requires elements to be in the same stacking context
+ * or the blurred element must be behind the filtering element.
+ */
 .card {
   background: rgba(24, 24, 27, 0.3) !important;
   backdrop-filter: blur(40px) saturate(200%) !important;
@@ -200,8 +209,8 @@ body::before {
   padding: 1.5rem;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
-  overflow: hidden;
-  z-index: 1;
+  overflow: visible;
+  isolation: isolate;
   will-change: backdrop-filter;
 }
 
@@ -279,7 +288,9 @@ body::before {
   opacity: 0.9;
 }
 
-/* Info Card Variants - Liquid Glass Apple Effect */
+/* Info Card Variants - Glass Morphism Effect
+ * Same stacking context architecture as .card
+ */
 .card-info,
 .card-success,
 .card-warning,
@@ -291,10 +302,10 @@ body::before {
   padding: 1rem;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   backdrop-filter: blur(40px) saturate(200%) !important;
   -webkit-backdrop-filter: blur(40px) saturate(200%) !important;
-  z-index: 1;
+  isolation: isolate;
   will-change: backdrop-filter;
 }
 
