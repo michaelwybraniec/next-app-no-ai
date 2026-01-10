@@ -53,7 +53,7 @@ export default function InteractiveCounter() {
         <div className="flex items-center gap-4 mb-4">
           <button
             onClick={decrement}
-            className="px-4 py-2 bg-zinc-900 dark:bg-zinc-50 text-white dark:text-black rounded hover:opacity-80 transition-opacity"
+            className="px-4 py-2 bg-zinc-900 dark:bg-zinc-50 text-white dark:text-black rounded"
           >
             -
           </button>
@@ -62,14 +62,14 @@ export default function InteractiveCounter() {
           </span>
           <button
             onClick={increment}
-            className="px-4 py-2 bg-zinc-900 dark:bg-zinc-50 text-white dark:text-black rounded hover:opacity-80 transition-opacity"
+            className="px-4 py-2 bg-zinc-900 dark:bg-zinc-50 text-white dark:text-black rounded"
           >
             +
           </button>
         </div>
         <button
           onClick={reset}
-          className="px-4 py-2 bg-zinc-600 dark:bg-zinc-400 text-white dark:text-black rounded hover:opacity-80 transition-opacity text-sm"
+          className="px-4 py-2 bg-zinc-600 dark:bg-zinc-400 text-white dark:text-black rounded text-sm"
         >
           Reset
         </button>

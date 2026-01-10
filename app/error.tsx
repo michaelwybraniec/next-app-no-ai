@@ -17,7 +17,7 @@ export default function Error({
       </p>
       <button
         onClick={reset}
-        className="px-4 py-2 bg-zinc-900 dark:bg-zinc-50 text-white dark:text-black rounded hover:opacity-80 transition-opacity"
+        className="px-4 py-2 bg-zinc-900 dark:bg-zinc-50 text-white dark:text-black rounded"
       >
         Try again
       </button>

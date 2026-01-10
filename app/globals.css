@@ -456,19 +456,19 @@ a:hover {
 }
 
 button {
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   border: none;
   background: transparent;
 }
 
-button:hover {
-  opacity: 0.8;
+button[class*="bg-"]:hover {
+  filter: brightness(1.15) saturate(1.1);
+  transform: translateY(-1px);
 }
 
-button[class*="bg-"]:hover {
-  opacity: 0.9;
-  filter: brightness(1.1);
+button:active {
+  transform: translateY(0);
 }
 
 /* Lists */
