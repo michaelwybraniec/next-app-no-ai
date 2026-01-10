@@ -34,10 +34,11 @@
 
 async function getData() {
   try {
-    // Use relative URL for server-side fetch in Next.js
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
-    const res = await fetch(`${baseUrl}/api/hello`, {
-      cache: 'no-store', // Always fetch fresh data (no caching)
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || (typeof window === 'undefined' ? 'http://localhost:3000' : '');
+    const url = baseUrl ? `${baseUrl}/api/hello` : '/api/hello';
+    
+    const res = await fetch(url, {
+      cache: 'no-store',
       headers: {
         'Content-Type': 'application/json',
       },
@@ -50,12 +51,12 @@ async function getData() {
     const data = await res.json();
     return data;
   } catch (error) {
-    // Return a fallback object if fetch fails
     console.error('Error fetching API data:', error);
     return {
       message: 'Error loading API data',
       timestamp: new Date().toISOString(),
-      error: error instanceof Error ? error.message : 'Unknown error'
+      error: error instanceof Error ? error.message : 'Unknown error',
+      fallback: true
     };
   }
 }
