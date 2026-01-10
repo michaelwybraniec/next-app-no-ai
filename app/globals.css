@@ -163,23 +163,22 @@ body::before {
   }
 }
 
-/* Card Base Styles - Glossy Blur Effect */
+/* Card Base Styles - Liquid Glass Apple Effect */
 .card {
   background: var(--card-bg) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  box-shadow: 
-    0 8px 32px 0 rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border: none !important;
+  box-shadow: none !important;
   color: var(--card-text) !important;
-  border-radius: 0.5rem;
+  border-radius: 1rem;
   padding: 1.5rem;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
 }
 
+/* Liquid glass highlight effect */
 .card::before {
   content: '';
   position: absolute;
@@ -187,36 +186,60 @@ body::before {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.6) 20%, 
+    rgba(255, 255, 255, 0.8) 50%, 
+    rgba(255, 255, 255, 0.6) 80%, 
+    transparent 100%);
   pointer-events: none;
+  opacity: 0.5;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    transparent 50%);
+  pointer-events: none;
+  opacity: 0.3;
+  border-radius: 1rem;
 }
 
 .card:hover {
   background: var(--card-bg-hover) !important;
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
-  transform: translateY(-2px);
-  box-shadow: 
-    0 12px 40px 0 rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(50px) saturate(220%);
+  -webkit-backdrop-filter: blur(50px) saturate(220%);
+  transform: scale(1.02);
+}
+
+.card:hover::before {
+  opacity: 0.8;
+}
+
+.card:hover::after {
+  opacity: 0.5;
 }
 
 @media (prefers-color-scheme: dark) {
-  .card {
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    box-shadow: 
-      0 8px 32px 0 rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.1) !important;
-  }
-  
   .card::before {
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(255, 255, 255, 0.3) 20%, 
+      rgba(255, 255, 255, 0.4) 50%, 
+      rgba(255, 255, 255, 0.3) 80%, 
+      transparent 100%);
   }
   
-  .card:hover {
-    box-shadow: 
-      0 12px 40px 0 rgba(0, 0, 0, 0.4),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.15) !important;
+  .card::after {
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.05) 0%, 
+      transparent 50%);
   }
 }
 
@@ -238,100 +261,113 @@ body::before {
   opacity: 0.9;
 }
 
-/* Info Card Variants - Glossy Blur */
-.card-info {
-  background: var(--info-bg) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--info-border) !important;
-  box-shadow: 
-    0 8px 32px 0 rgba(59, 130, 246, 0.2),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
-  color: var(--info-text) !important;
-  border-radius: 0.5rem;
+/* Info Card Variants - Liquid Glass Apple Effect */
+.card-info,
+.card-success,
+.card-warning,
+.card-purple,
+.card-indigo {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 1rem;
   padding: 1rem;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
 }
 
-.card-info:hover {
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
+.card-info {
+  background: var(--info-bg) !important;
+  color: var(--info-text) !important;
 }
 
 .card-success {
   background: var(--success-bg) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--success-border) !important;
-  box-shadow: 
-    0 8px 32px 0 rgba(34, 197, 94, 0.2),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
   color: var(--success-text) !important;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  transition: all 0.3s ease;
-}
-
-.card-success:hover {
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
 }
 
 .card-warning {
   background: var(--warning-bg) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--warning-border) !important;
-  box-shadow: 
-    0 8px 32px 0 rgba(234, 179, 8, 0.2),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
   color: var(--warning-text) !important;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  transition: all 0.3s ease;
-}
-
-.card-warning:hover {
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
 }
 
 .card-purple {
   background: var(--purple-bg) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--purple-border) !important;
-  box-shadow: 
-    0 8px 32px 0 rgba(168, 85, 247, 0.2),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
   color: var(--purple-text) !important;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  transition: all 0.3s ease;
-}
-
-.card-purple:hover {
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
 }
 
 .card-indigo {
   background: var(--indigo-bg) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--indigo-border) !important;
-  box-shadow: 
-    0 8px 32px 0 rgba(99, 102, 241, 0.2),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
   color: var(--indigo-text) !important;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  transition: all 0.3s ease;
 }
 
+/* Liquid glass highlight for colored cards */
+.card-info::before,
+.card-success::before,
+.card-warning::before,
+.card-purple::before,
+.card-indigo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.5) 20%, 
+    rgba(255, 255, 255, 0.7) 50%, 
+    rgba(255, 255, 255, 0.5) 80%, 
+    transparent 100%);
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.card-info::after,
+.card-success::after,
+.card-warning::after,
+.card-purple::after,
+.card-indigo::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.08) 0%, 
+    transparent 50%);
+  pointer-events: none;
+  opacity: 0.2;
+  border-radius: 1rem;
+}
+
+.card-info:hover,
+.card-success:hover,
+.card-warning:hover,
+.card-purple:hover,
 .card-indigo:hover {
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  backdrop-filter: blur(50px) saturate(220%);
+  -webkit-backdrop-filter: blur(50px) saturate(220%);
+  transform: scale(1.02);
+}
+
+.card-info:hover::before,
+.card-success:hover::before,
+.card-warning:hover::before,
+.card-purple:hover::before,
+.card-indigo:hover::before {
+  opacity: 0.7;
+}
+
+.card-info:hover::after,
+.card-success:hover::after,
+.card-warning:hover::after,
+.card-purple:hover::after,
+.card-indigo:hover::after {
+  opacity: 0.4;
 }
 
 /* Typography Utilities */

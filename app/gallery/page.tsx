@@ -33,7 +33,7 @@ import Image from 'next/image';
  *    - Works with any image source
  */
 
-export default function Gallery() {
+export default function GalleryPage() {
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
       <h1 className="text-4xl font-semibold text-black dark:text-zinc-50 mb-4">

@@ -12,7 +12,7 @@
  * need interactivity, hooks, or browser APIs.
  */
 
-export default function About() {
+export default function AboutPage() {
   return (
     <div className="container mx-auto max-w-3xl px-8 py-16">
       <h1 className="text-4xl font-semibold text-black dark:text-zinc-50 mb-4">
