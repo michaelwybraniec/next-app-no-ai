@@ -1,9 +1,4 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
-
-export const metadata: Metadata = {
-  title: 'Posts',
-};
 
 /**
  * Posts Page
@@ -39,8 +34,11 @@ export default function PostsPage() {
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
       <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
-        Dynamic Routing Demo
+        Dynamic Routing
       </h1>
+      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
+        This page demonstrates Next.js file-based routing with dynamic segments and parameter extraction.
+      </p>
       
       <div className="card-indigo mb-8">
         <p className="text-sm mb-2">

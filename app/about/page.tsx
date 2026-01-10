@@ -1,9 +1,3 @@
-import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'About',
-};
-
 /**
  * About Page - Server Component Example
  * 
@@ -24,6 +18,9 @@ export default function AboutPage() {
       <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
         About Me
       </h1>
+      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
+        Learn about Michael, AWP (Agentic Workflow Protocol), and ONE-FRONT.COM.
+      </p>
       
       <div className="card-info mb-8">
         <p className="text-sm mb-2">

@@ -17,7 +17,7 @@ export default function HomePage() {
       <div className="text-center mb-12">
         <h1 className="text-5xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
           Welcome to Zencoder!
-          </h1>
+        </h1>
         <p className="text-xl mb-8" style={{ color: 'var(--card-text-secondary)' }}>
           A Next.js 16.1.1 Demo App showcasing modern web development features
         </p>

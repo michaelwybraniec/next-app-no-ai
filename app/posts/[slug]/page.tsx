@@ -1,12 +1,3 @@
-import type { Metadata } from 'next';
-
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  return {
-    title: `Post: ${slug}`,
-  };
-}
-
 /**
  * Post Page
  * 
@@ -49,6 +40,9 @@ export default async function PostPage({
       <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
         Post: {slug}
       </h1>
+      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
+        This page demonstrates dynamic route parameter extraction from the URL segment.
+      </p>
       
       <div className="card-indigo mb-8">
         <p className="text-sm mb-2">

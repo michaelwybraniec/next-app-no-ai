@@ -1,9 +1,3 @@
-import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'API Routes',
-};
-
 /**
  * API Page
  * 
@@ -75,6 +69,9 @@ export default async function ApiPage() {
       <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
         API Routes
       </h1>
+      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
+        This page demonstrates Next.js API Routes (serverless functions) and how to use them in Server Components.
+      </p>
       
       <div className="card-purple mb-8">
         <p className="text-sm mb-2">

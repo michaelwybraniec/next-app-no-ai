@@ -1,9 +1,4 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
-
-export const metadata: Metadata = {
-  title: 'Gallery',
-};
 
 /**
  * Gallery Page
@@ -44,6 +39,13 @@ export default function GalleryPage() {
       <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
         Image Optimization Gallery
       </h1>
+      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
+        This page demonstrates Next.js automatic image optimization using{' '}
+        <code className="px-2 py-1 rounded" style={{ background: 'var(--code-bg)' }}>
+          next/image
+        </code>{' '}
+        with automatic format conversion and lazy loading.
+      </p>
       
       <div className="card-success mb-8">
         <p className="text-sm mb-2">
