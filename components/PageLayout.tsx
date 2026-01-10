@@ -18,7 +18,7 @@ export default function PageLayout({ children }: PageLayoutProps) {
             >
               Zencoder
             </Link>
-            <div className="flex gap-6">
+            <div className="flex gap-6 flex-wrap">
               <Link
                 href="/"
                 className="text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-50 transition-colors"
@@ -48,6 +48,12 @@ export default function PageLayout({ children }: PageLayoutProps) {
                 className="text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-50 transition-colors"
               >
                 Posts
+              </Link>
+              <Link
+                href="/client-demo"
+                className="text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-50 transition-colors"
+              >
+                Client Demo
               </Link>
             </div>
           </nav>
