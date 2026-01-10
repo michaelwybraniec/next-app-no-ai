@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "./cards.css";
-@import "./typography.css";
+@import "./styles/typography.css";
+@import "./styles/cards.css";
 
 /* ============================================================================
  * CSS Custom Properties (CSS Variables)
