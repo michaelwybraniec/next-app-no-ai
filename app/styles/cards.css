@@ -5,10 +5,11 @@
  */
 
 @layer components {
-  /* Card Base Styles - Glass Morphism Effect */
-  /* Using pseudo-element with fixed background to create blur effect */
+  /* Card Base Styles - Minimalistic Glass Effect */
   .card {
-    background: rgba(24, 24, 27, 0.08);
+    background: rgba(24, 24, 27, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: none;
     box-shadow: none;
     color: var(--card-text);
@@ -16,70 +17,12 @@
     padding: var(--card-padding);
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  /* Blurred background layer using pseudo-element */
-  .card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: 
-      radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.25) 0%, transparent 50%),
-      radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.25) 0%, transparent 50%),
-      radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.2) 0%, transparent 70%),
-      linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
-      linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
-      linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%);
-    background-size: 
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      10px 10px,
-      10px 10px,
-      10px 10px,
-      10px 10px;
-    background-position: 
-      0 0,
-      0 0,
-      0 0,
-      0 0, 0 5px, 5px -5px, -5px 0px;
-    filter: blur(40px) saturate(200%);
-    opacity: 0.6;
-    pointer-events: none;
+    overflow: visible;
   }
 
   @media (prefers-color-scheme: light) {
     .card {
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .card::before {
-      background: 
-        radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 70%),
-        linear-gradient(45deg, rgba(0, 0, 0, 0.12) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(0, 0, 0, 0.12) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.12) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.12) 75%);
-      background-size: 
-        100% 100%,
-        100% 100%,
-        100% 100%,
-        10px 10px,
-        10px 10px,
-        10px 10px,
-        10px 10px;
-      background-position: 
-        0 0,
-        0 0,
-        0 0,
-        0 0, 0 5px, 5px -5px, -5px 0px;
-      opacity: 0.5;
+      background: rgba(255, 255, 255, 0.15);
     }
   }
 
@@ -134,92 +77,50 @@
   }
 
   .card-info {
-    background: rgba(59, 130, 246, 0.08);
+    background: rgba(59, 130, 246, 0.15);
     color: var(--info-text);
   }
 
   .card-success {
-    background: rgba(34, 197, 94, 0.08);
+    background: rgba(34, 197, 94, 0.15);
     color: var(--success-text);
   }
 
   .card-warning {
-    background: rgba(234, 179, 8, 0.08);
+    background: rgba(234, 179, 8, 0.15);
     color: var(--warning-text);
   }
 
   .card-purple {
-    background: rgba(168, 85, 247, 0.08);
+    background: rgba(168, 85, 247, 0.15);
     color: var(--purple-text);
   }
 
   .card-indigo {
-    background: rgba(99, 102, 241, 0.08);
+    background: rgba(99, 102, 241, 0.15);
     color: var(--indigo-text);
   }
 
   @media (prefers-color-scheme: light) {
     .card-info {
-      background: rgba(59, 130, 246, 0.1);
+      background: rgba(59, 130, 246, 0.12);
     }
 
     .card-success {
-      background: rgba(34, 197, 94, 0.1);
+      background: rgba(34, 197, 94, 0.12);
     }
 
     .card-warning {
-      background: rgba(234, 179, 8, 0.1);
+      background: rgba(234, 179, 8, 0.12);
     }
 
     .card-purple {
-      background: rgba(168, 85, 247, 0.1);
+      background: rgba(168, 85, 247, 0.12);
     }
 
     .card-indigo {
-      background: rgba(99, 102, 241, 0.1);
+      background: rgba(99, 102, 241, 0.12);
     }
-  }
-
-  /* Liquid glass highlight for colored cards */
-  .card-info::before,
-  .card-success::before,
-  .card-warning::before,
-  .card-purple::before,
-  .card-indigo::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, 
-      transparent 0%, 
-      rgba(255, 255, 255, 0.5) 20%, 
-      rgba(255, 255, 255, 0.7) 50%, 
-      rgba(255, 255, 255, 0.5) 80%, 
-      transparent 100%);
-    pointer-events: none;
-    opacity: 0.4;
-  }
-
-  .card-info::after,
-  .card-success::after,
-  .card-warning::after,
-  .card-purple::after,
-  .card-indigo::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, 
-      rgba(255, 255, 255, 0.02) 0%, 
-      transparent 50%);
-    pointer-events: none;
-    opacity: 0.1;
-    border-radius: 1rem;
-    z-index: -1;
   }
 
   /* Typography Utilities */
