@@ -157,7 +157,13 @@ body {
   overflow-x: hidden;
 }
 
-/* Dark Pattern Background - More Visible */
+/* Background Pattern - Fixed position for backdrop-filter blur
+ * 
+ * Stacking Context:
+ * - z-index: 0 ensures it's behind all content
+ * - position: fixed keeps it in viewport
+ * - Cards with backdrop-filter can blur this pattern
+ */
 body::before {
   content: '';
   position: fixed;
@@ -220,7 +226,7 @@ body::before {
   }
 }
 
-/* Liquid glass highlight effect */
+/* Glass highlight effect - subtle top edge and gradient overlay */
 .card::before {
   content: '';
   position: absolute;
@@ -236,6 +242,7 @@ body::before {
     transparent 100%);
   pointer-events: none;
   opacity: 0.5;
+  z-index: 1;
 }
 
 .card::after {
@@ -251,6 +258,7 @@ body::before {
   pointer-events: none;
   opacity: 0.3;
   border-radius: 1rem;
+  z-index: 1;
 }
 
 @media (prefers-color-scheme: light) {
