@@ -1,29 +1,14 @@
 @import "tailwindcss";
 
-/* CSS Layers for proper specificity control in Next.js
- * 
- * Layer order (lowest to highest specificity):
- * 1. @layer base - Tailwind base styles
- * 2. @layer components - Our custom components (cards, etc.)
- * 3. @layer utilities - Tailwind utilities (highest)
- * 
- * This allows our custom card styles to override Tailwind defaults
- * without using !important
+/* ============================================================================
+ * CSS Custom Properties (CSS Variables)
+ * ============================================================================
+ * These are global variables used throughout the app.
+ * They should be defined outside of @layer blocks.
  */
-@layer components {
-  .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}
 
 :root {
+  /* Color System - Dark Mode (Default) */
   --background: #0a0a0a;
   --foreground: #ededed;
   
@@ -61,53 +46,8 @@
   --code-bg: rgba(255, 255, 255, 0.1);
   --code-text: var(--foreground);
   --loading-spinner: #ededed;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --background: #ffffff;
-    --foreground: #171717;
-    --card-bg: rgba(255, 255, 255, 0.5);
-    --card-bg-hover: rgba(255, 255, 255, 0.6);
-    --card-border: rgba(0, 0, 0, 0.15);
-    --card-text: #171717;
-    --card-text-secondary: #525252;
-    --info-bg: rgba(59, 130, 246, 0.15);
-    --info-border: rgba(59, 130, 246, 0.4);
-    --info-text: #1e40af;
-    --success-bg: rgba(34, 197, 94, 0.15);
-    --success-border: rgba(34, 197, 94, 0.4);
-    --success-text: #166534;
-    --warning-bg: rgba(234, 179, 8, 0.15);
-    --warning-border: rgba(234, 179, 8, 0.4);
-    --warning-text: #854d0e;
-    --purple-bg: rgba(168, 85, 247, 0.15);
-    --purple-border: rgba(168, 85, 247, 0.4);
-    --purple-text: #6b21a8;
-    --indigo-bg: rgba(99, 102, 241, 0.15);
-    --indigo-border: rgba(99, 102, 241, 0.4);
-    --indigo-text: #4338ca;
-    --nav-text: #525252;
-    --nav-text-hover: #171717;
-    --button-bg: #f4f4f5;
-    --button-text: #171717;
-    --link-color: #2563eb;
-    --code-bg: rgba(0, 0, 0, 0.05);
-    --code-text: var(--foreground);
-    --loading-spinner: #171717;
-  }
-}
-
-/* Typography System */
-:root {
-  /* Font Families */
+  /* Typography System */
   --font-sans: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
   --font-mono: var(--font-mono, 'JetBrains Mono', 'Fira Code', 'Consolas', monospace);
   
@@ -145,7 +85,59 @@
   --weight-extrabold: 800;
 }
 
-html, body {
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --card-bg: rgba(255, 255, 255, 0.5);
+    --card-bg-hover: rgba(255, 255, 255, 0.6);
+    --card-border: rgba(0, 0, 0, 0.15);
+    --card-text: #171717;
+    --card-text-secondary: #525252;
+    --info-bg: rgba(59, 130, 246, 0.15);
+    --info-border: rgba(59, 130, 246, 0.4);
+    --info-text: #1e40af;
+    --success-bg: rgba(34, 197, 94, 0.15);
+    --success-border: rgba(34, 197, 94, 0.4);
+    --success-text: #166534;
+    --warning-bg: rgba(234, 179, 8, 0.15);
+    --warning-border: rgba(234, 179, 8, 0.4);
+    --warning-text: #854d0e;
+    --purple-bg: rgba(168, 85, 247, 0.15);
+    --purple-border: rgba(168, 85, 247, 0.4);
+    --purple-text: #6b21a8;
+    --indigo-bg: rgba(99, 102, 241, 0.15);
+    --indigo-border: rgba(99, 102, 241, 0.4);
+    --indigo-text: #4338ca;
+    --nav-text: #525252;
+    --nav-text-hover: #171717;
+    --button-bg: #f4f4f5;
+    --button-text: #171717;
+    --link-color: #2563eb;
+    --code-bg: rgba(0, 0, 0, 0.05);
+    --code-text: var(--foreground);
+    --loading-spinner: #171717;
+  }
+}
+
+/* Tailwind CSS v4 Theme Configuration */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* ============================================================================
+ * @layer base - Base Element Styles
+ * ============================================================================
+ * Styles for HTML elements (html, body, headings, paragraphs, etc.)
+ * These have lower specificity and can be overridden by components/utilities.
+ */
+
+@layer base {
+  html,
+  body {
   height: 100%;
   margin: 0;
   padding: 0;
@@ -179,7 +171,6 @@ body::before {
   left: 0;
   width: 100%;
   height: 100%;
-  /* Radial gradient from center - creates visible blur effect */
   background: 
     radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
     radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
@@ -195,7 +186,6 @@ body::after {
   left: 0;
   width: 100%;
   height: 100%;
-  /* Pattern overlay for texture */
   background-image: 
     linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
     linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
@@ -226,38 +216,210 @@ body::after {
     background-position: 0 0, 0 7.5px, 7.5px -7.5px, -7.5px 0px;
     opacity: 0.5;
   }
+}
+
+  /* Typography - Headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    color: var(--foreground);
+    margin: 0;
+    white-space: nowrap;
   }
 
-  /* Card Base Styles - Glass Morphism Effect
-   * 
-   * ONLY CARD CSS - Background unchanged (body::before/after)
-   * backdrop-filter should blur body::before/after if stacking context allows
-   * 
-   * Inside @layer components for proper specificity without !important
-   */
-  .card {
+  h1 {
+    font-size: var(--text-4xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tighter);
+    font-weight: var(--weight-bold);
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    font-weight: var(--weight-semibold);
+    margin-bottom: 0.5rem;
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-tight);
+    font-weight: var(--weight-semibold);
+    margin-bottom: 0.375rem;
+  }
+
+  h4 {
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-normal);
+    font-weight: var(--weight-semibold);
+    margin-bottom: 0.375rem;
+  }
+
+  h5 {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    letter-spacing: var(--tracking-normal);
+    font-weight: var(--weight-medium);
+    margin-bottom: 0.25rem;
+  }
+
+  h6 {
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    letter-spacing: var(--tracking-normal);
+    font-weight: var(--weight-medium);
+    margin-bottom: 0.25rem;
+  }
+
+  /* Typography - Paragraphs */
+  p {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    letter-spacing: var(--tracking-normal);
+    margin: 0 0 0.75rem 0;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Typography - Code & Monospace */
+  code, pre, kbd, samp {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    line-height: var(--leading-relaxed);
+    letter-spacing: var(--tracking-normal);
+  }
+
+  code {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    font-weight: var(--weight-medium);
+  }
+
+  pre {
+    background: var(--code-bg);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    line-height: var(--leading-relaxed);
+  }
+
+  pre code {
+    background: transparent;
+    padding: 0;
+  }
+
+   /* Typography - Links */
+   a {
+     color: inherit;
+     text-decoration: none;
+     transition: opacity 0.2s ease;
+   }
+
+   a:hover {
+     text-decoration: none;
+     opacity: 0.7;
+   }
+
+  /* Typography - Buttons */
+  button {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+  }
+
+  button[class*="bg-"]:hover {
+    filter: brightness(1.15) saturate(1.1);
+    transform: translateY(-1px);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  /* Typography - Lists */
+  ul, ol {
+    margin: 0 0 0.75rem 0;
+    padding-left: 1.25rem;
+    line-height: var(--leading-normal);
+    font-size: var(--text-base);
+  }
+
+  li {
+    margin-bottom: 0.25rem;
+    line-height: var(--leading-normal);
+  }
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Typography - Blockquotes */
+  blockquote {
+    margin: 1.5rem 0;
+    padding-left: 1rem;
+    border-left: 3px solid var(--card-border);
+    font-style: italic;
+    line-height: var(--leading-relaxed);
+    color: var(--card-text-secondary);
+  }
+}
+
+/* ============================================================================
+ * @layer components - Component Classes
+ * ============================================================================
+ * Reusable component classes (cards, buttons, etc.)
+ * These have higher specificity than base styles.
+ */
+
+@layer components {
+  /* Screen Reader Only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Card Base Styles - Glass Morphism Effect */
+.card {
     background: rgba(24, 24, 27, 0.3);
     backdrop-filter: blur(60px) saturate(200%);
     -webkit-backdrop-filter: blur(60px) saturate(200%);
     border: none;
     box-shadow: none;
     color: var(--card-text);
-    border-radius: 1rem;
-    padding: 1.5rem;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: visible;
-    will-change: backdrop-filter;
-  }
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: visible;
+  will-change: backdrop-filter;
+}
 
-  @media (prefers-color-scheme: light) {
-    .card {
+@media (prefers-color-scheme: light) {
+  .card {
       background: rgba(255, 255, 255, 0.3);
-    }
   }
+}
 
-  /* Glass highlight effect - subtle top edge and gradient overlay */
-  .card::before {
+/* Glass highlight effect - subtle top edge and gradient overlay */
+.card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -308,93 +470,91 @@ body::after {
   }
 }
 
-  /* Outline Card Variant */
-  .card-outline {
+/* Outline Card Variant */
+.card-outline {
     background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
     border: 1px solid var(--card-border);
     box-shadow: none;
     color: var(--card-text);
-    border-radius: 0.5rem;
-    padding: 1.5rem;
-    transition: border-color 0.2s ease;
-  }
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  transition: border-color 0.2s ease;
+}
 
 .card-outline:hover {
   border-color: var(--card-border);
   opacity: 0.9;
 }
 
-  /* Info Card Variants - Glass Morphism Effect
-   * Same stacking context architecture as .card
-   */
-  .card-info,
-  .card-success,
-  .card-warning,
-  .card-purple,
-  .card-indigo {
+  /* Colored Card Variants - Glass Morphism Effect */
+.card-info,
+.card-success,
+.card-warning,
+.card-purple,
+.card-indigo {
     border: none;
     box-shadow: none;
-    border-radius: 1rem;
-    padding: 1rem;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: visible;
+  border-radius: 1rem;
+  padding: 1rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: visible;
     backdrop-filter: blur(60px) saturate(200%);
     -webkit-backdrop-filter: blur(60px) saturate(200%);
-    will-change: backdrop-filter;
-  }
+  will-change: backdrop-filter;
+}
 
-  .card-info {
+.card-info {
     background: rgba(59, 130, 246, 0.15);
     color: var(--info-text);
+}
+
+.card-success {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--success-text);
+}
+
+.card-warning {
+    background: rgba(234, 179, 8, 0.15);
+    color: var(--warning-text);
+}
+
+.card-purple {
+    background: rgba(168, 85, 247, 0.15);
+    color: var(--purple-text);
+}
+
+.card-indigo {
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--indigo-text);
+}
+
+@media (prefers-color-scheme: light) {
+  .card-info {
+      background: rgba(59, 130, 246, 0.1);
   }
 
   .card-success {
-    background: rgba(34, 197, 94, 0.15);
-    color: var(--success-text);
+      background: rgba(34, 197, 94, 0.1);
   }
 
   .card-warning {
-    background: rgba(234, 179, 8, 0.15);
-    color: var(--warning-text);
+      background: rgba(234, 179, 8, 0.1);
   }
 
   .card-purple {
-    background: rgba(168, 85, 247, 0.15);
-    color: var(--purple-text);
+      background: rgba(168, 85, 247, 0.1);
   }
 
   .card-indigo {
-    background: rgba(99, 102, 241, 0.15);
-    color: var(--indigo-text);
-  }
-
-  @media (prefers-color-scheme: light) {
-    .card-info {
-      background: rgba(59, 130, 246, 0.1);
-    }
-
-    .card-success {
-      background: rgba(34, 197, 94, 0.1);
-    }
-
-    .card-warning {
-      background: rgba(234, 179, 8, 0.1);
-    }
-
-    .card-purple {
-      background: rgba(168, 85, 247, 0.1);
-    }
-
-    .card-indigo {
       background: rgba(99, 102, 241, 0.1);
-    }
   }
+}
 
-  /* Liquid glass highlight for colored cards */
-  .card-info::before,
+/* Liquid glass highlight for colored cards */
+.card-info::before,
 .card-success::before,
 .card-warning::before,
 .card-purple::before,
@@ -434,166 +594,12 @@ body::after {
   border-radius: 1rem;
 }
 
-
-  /* Typography Utilities */
-  .text-primary {
+/* Typography Utilities */
+.text-primary {
     color: var(--card-text);
-  }
+}
 
-  .text-secondary {
+.text-secondary {
     color: var(--card-text-secondary);
   }
-
-/* Headings - Compact Geek Typography */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-sans);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  color: var(--foreground);
-  margin: 0;
-}
-
-h1 {
-  font-size: var(--text-4xl);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tighter);
-  font-weight: var(--weight-bold);
-  margin-bottom: 0.5rem;
-}
-
-h2 {
-  font-size: var(--text-2xl);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  font-weight: var(--weight-semibold);
-  margin-bottom: 0.5rem;
-}
-
-h3 {
-  font-size: var(--text-xl);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-tight);
-  font-weight: var(--weight-semibold);
-  margin-bottom: 0.375rem;
-}
-
-h4 {
-  font-size: var(--text-lg);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-normal);
-  font-weight: var(--weight-semibold);
-  margin-bottom: 0.375rem;
-}
-
-h5 {
-  font-size: var(--text-base);
-  line-height: var(--leading-normal);
-  letter-spacing: var(--tracking-normal);
-  font-weight: var(--weight-medium);
-  margin-bottom: 0.25rem;
-}
-
-h6 {
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  letter-spacing: var(--tracking-normal);
-  font-weight: var(--weight-medium);
-  margin-bottom: 0.25rem;
-}
-
-/* Paragraphs - Compact Spacing */
-p {
-  font-size: var(--text-base);
-  line-height: var(--leading-normal);
-  letter-spacing: var(--tracking-normal);
-  margin: 0 0 0.75rem 0;
-}
-
-p:last-child {
-  margin-bottom: 0;
-}
-
-/* Code & Monospace - Geek Font */
-code, pre, kbd, samp {
-  font-family: var(--font-mono);
-  font-size: 0.9em;
-  line-height: var(--leading-relaxed);
-  letter-spacing: var(--tracking-normal);
-}
-
-code {
-  background: var(--code-bg);
-  color: var(--code-text);
-  padding: 0.125rem 0.375rem;
-  border-radius: 0.25rem;
-  font-weight: var(--weight-medium);
-}
-
-pre {
-  background: var(--code-bg);
-  padding: 1rem;
-  border-radius: 0.5rem;
-  overflow-x: auto;
-  line-height: var(--leading-relaxed);
-}
-
-pre code {
-  background: transparent;
-  padding: 0;
-}
-
-
-a {
-  color: inherit;
-  text-decoration: none !important;
-  transition: opacity 0.2s ease;
-}
-
-a:hover {
-  text-decoration: none !important;
-  opacity: 0.7;
-}
-
-button {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
-  border: none;
-  background: transparent;
-}
-
-button[class*="bg-"]:hover {
-  filter: brightness(1.15) saturate(1.1);
-  transform: translateY(-1px);
-}
-
-button:active {
-  transform: translateY(0);
-}
-
-/* Lists - Compact */
-ul, ol {
-  margin: 0 0 0.75rem 0;
-  padding-left: 1.25rem;
-  line-height: var(--leading-normal);
-  font-size: var(--text-base);
-}
-
-li {
-  margin-bottom: 0.25rem;
-  line-height: var(--leading-normal);
-}
-
-li:last-child {
-  margin-bottom: 0;
-}
-
-/* Blockquotes */
-blockquote {
-  margin: 1.5rem 0;
-  padding-left: 1rem;
-  border-left: 3px solid var(--card-border);
-  font-style: italic;
-  line-height: var(--leading-relaxed);
-  color: var(--card-text-secondary);
 }
