@@ -24,7 +24,7 @@ export default function PageLayout({ children }: PageLayoutProps) {
             </Link>
             <div className="flex gap-6 flex-wrap">
               <NavLink href="/" icon={homeIcon}>
-                Home
+                <span className="sr-only">Home</span>
               </NavLink>
               <NavLink href="/about">
                 About

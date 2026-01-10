@@ -23,6 +23,7 @@ export default function NavLink({ href, children, icon }: NavLinkProps) {
         opacity: isActive ? 1 : 0.7
       }}
       className="hover:opacity-100 transition-all flex items-center gap-1"
+      title={typeof children === 'string' && children !== 'Home' ? children : 'Home'}
     >
       {icon}
       {children}
