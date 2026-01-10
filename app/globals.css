@@ -193,8 +193,8 @@ body::after {
     linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
     linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
     linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%);
-  background-size: 60px 60px;
-  background-position: 0 0, 0 30px, 30px -30px, -30px 0px;
+  background-size: 15px 15px;
+  background-position: 0 0, 0 7.5px, 7.5px -7.5px, -7.5px 0px;
   opacity: 0.6;
   pointer-events: none;
   z-index: 0;
@@ -214,8 +214,8 @@ body::after {
       linear-gradient(-45deg, rgba(0, 0, 0, 0.12) 25%, transparent 25%),
       linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.12) 75%),
       linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.12) 75%);
-    background-size: 60px 60px;
-    background-position: 0 0, 0 30px, 30px -30px, -30px 0px;
+    background-size: 15px 15px;
+    background-position: 0 0, 0 7.5px, 7.5px -7.5px, -7.5px 0px;
     opacity: 0.5;
   }
 }
