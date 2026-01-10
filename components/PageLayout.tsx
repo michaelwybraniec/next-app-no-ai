@@ -46,7 +46,7 @@ export default function PageLayout({ children }: PageLayoutProps) {
         </div>
       </header>
 
-      <main className="flex-1 pt-[73px] relative">{children}</main>
+      <main className="flex-1 pt-[73px]">{children}</main>
 
       <footer className="backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)] border-t border-transparent py-6 text-center relative">
         <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
