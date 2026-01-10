@@ -11,8 +11,7 @@
  * without using !important
  */
 @layer components {
-
-.sr-only {
+  .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
