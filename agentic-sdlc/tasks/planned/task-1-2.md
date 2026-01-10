@@ -1,6 +1,6 @@
 # Task ID: 1.2
 # Title: API Route - 10 minutes
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: high
 # Owner: Dev Team
 # Estimated Effort: 10 minutes
@@ -65,11 +65,11 @@ Effort: ⭐⭐ Medium (10 minutes)
 Demo Value: ⭐⭐⭐⭐⭐ Very High
 
 ## Sub-tasks (Children)
-- [ ] Create app/api/hello/route.ts
-- [ ] Implement GET handler
-- [ ] Add JSON response with timestamp
-- [ ] Test API route
-- [ ] Create optional demo page (if needed)
+- [x] Create app/api/hello/route.ts
+- [x] Implement GET handler
+- [x] Add JSON response with timestamp
+- [x] Test API route
+- [x] Create optional demo page (if needed)
 
 ## Completed
 [ ] Pending / [x] Completed
