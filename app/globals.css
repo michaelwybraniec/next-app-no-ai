@@ -51,8 +51,8 @@
   :root {
     --background: #ffffff;
     --foreground: #171717;
-    --card-bg: rgba(255, 255, 255, 0.75);
-    --card-bg-hover: rgba(255, 255, 255, 0.85);
+    --card-bg: rgba(255, 255, 255, 0.5);
+    --card-bg-hover: rgba(255, 255, 255, 0.6);
     --card-border: rgba(0, 0, 0, 0.15);
     --card-text: #171717;
     --card-text-secondary: #525252;
