@@ -9,8 +9,6 @@
   /* Transparent blur with same colors as header - using direct CSS to match header */
   .card {
     background: rgba(24, 24, 27, 0.08);
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
     border: none;
     box-shadow: none;
     color: var(--card-text);
@@ -19,8 +17,6 @@
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: visible;
-    will-change: backdrop-filter;
-    z-index: 1;
   }
 
   @media (prefers-color-scheme: light) {
@@ -85,8 +81,6 @@
   /* Outline Card Variant */
   .card-outline {
     background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     border: 1px solid var(--card-border);
     box-shadow: none;
     color: var(--card-text);
@@ -100,14 +94,12 @@
     opacity: 0.9;
   }
 
-  /* Colored Card Variants - Glass Morphism Effect */
+  /* Colored Card Variants - Transparent only */
   .card-info,
   .card-success,
   .card-warning,
   .card-purple,
   .card-indigo {
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
     border: none;
     box-shadow: none;
     border-radius: 1rem;
@@ -115,7 +107,6 @@
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: visible;
-    will-change: backdrop-filter;
   }
 
   .card-info {
