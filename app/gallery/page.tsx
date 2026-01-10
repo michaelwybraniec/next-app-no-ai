@@ -54,7 +54,7 @@ export default function GalleryPage() {
         </ul>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <div className="space-y-6 mb-8">
         <div className="space-y-2">
           <Image
             src="/next.svg"
@@ -65,9 +65,19 @@ export default function GalleryPage() {
             className="invert"
           />
           <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
-            Priority image (loads immediately)
+            Priority image (loads immediately - above the fold)
           </p>
         </div>
+        
+        <div className="card-outline p-8 text-center" style={{ minHeight: '60vh' }}>
+          <p className="text-lg mb-4" style={{ color: 'var(--card-text-secondary)' }}>
+            Scroll down to see the lazy-loaded image below...
+          </p>
+          <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
+            This spacer ensures the next image is below the viewport
+          </p>
+        </div>
+        
         <div className="space-y-2">
           <Image
             src="/vercel.svg"
@@ -78,7 +88,7 @@ export default function GalleryPage() {
             loading="lazy"
           />
           <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
-            Lazy-loaded image (loads when scrolled into view) - Check Network tab to see it load on scroll
+            Lazy-loaded image (loads when scrolled into view) - Open Network tab and scroll to see it load
           </p>
         </div>
       </div>
