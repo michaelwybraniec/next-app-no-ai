@@ -64,7 +64,7 @@ export default function PostsPage() {
               <li key={slug}>
                 <Link
                   href={`/posts/${slug}`}
-                  className="text-lg text-blue-600 dark:text-blue-400 hover:underline transition-colors block card"
+                  className="text-lg text-blue-600 dark:text-blue-400 transition-opacity block card"
                 >
                   {slug} →
                 </Link>
