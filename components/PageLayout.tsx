@@ -15,35 +15,7 @@ const homeIcon = (
 
 export default function PageLayout({ children }: PageLayoutProps) {
   return (
-    <div className="flex flex-col page-layout-bg" style={{ minHeight: '100vh', background: 'transparent', position: 'relative' }}>
-      {/* Background layers - absolutely positioned to be in same stacking context as cards */}
-      <div 
-        className="fixed inset-0 pointer-events-none"
-        style={{
-          zIndex: 0,
-          background: `
-            radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.25) 0%, transparent 50%),
-            radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.25) 0%, transparent 50%),
-            radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.2) 0%, transparent 70%)
-          `
-        }}
-      />
-      <div 
-        className="fixed inset-0 pointer-events-none"
-        style={{
-          zIndex: 0,
-          backgroundImage: `
-            linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
-            linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
-            linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
-            linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%)
-          `,
-          backgroundSize: '15px 15px',
-          backgroundPosition: '0 0, 0 7.5px, 7.5px -7.5px, -7.5px 0px',
-          opacity: 0.6
-        }}
-      />
-      
+    <div className="flex flex-col relative" style={{ minHeight: '100vh', background: 'transparent' }}>
       <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)] border-b border-transparent">
         <div className="container mx-auto px-4 py-4">
           <nav className="flex items-center justify-between">
