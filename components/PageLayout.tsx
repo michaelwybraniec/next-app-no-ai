@@ -8,8 +8,8 @@ interface PageLayoutProps {
 export default function PageLayout({ children }: PageLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col relative z-10" style={{ background: 'transparent' }}>
-      {/* Simple Header */}
-      <header className="border-b border-zinc-200 dark:border-zinc-800">
+      {/* Sticky Header with Liquid Glass */}
+      <header className="sticky top-0 z-50 backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(255,255,255,0.3)] dark:bg-[rgba(24,24,27,0.3)] border-b border-transparent">
         <div className="container mx-auto px-4 py-4">
           <nav className="flex items-center justify-between">
             <Link
@@ -63,8 +63,8 @@ export default function PageLayout({ children }: PageLayoutProps) {
       {/* Page Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Simple Footer */}
-      <footer className="border-t border-zinc-200 dark:border-zinc-800 py-6 text-center">
+      {/* Footer with Liquid Glass */}
+      <footer className="backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(255,255,255,0.3)] dark:bg-[rgba(24,24,27,0.3)] border-t border-transparent py-6 text-center">
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
           &copy; 2024 ONE-FRONT.COM
         </p>

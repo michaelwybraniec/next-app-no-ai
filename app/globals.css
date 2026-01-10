@@ -5,8 +5,8 @@
   --foreground: #171717;
   
   /* Card Tokens - More Transparent for Better Blur */
-  --card-bg: rgba(255, 255, 255, 0.5);
-  --card-bg-hover: rgba(255, 255, 255, 0.7);
+  --card-bg: rgba(255, 255, 255, 0.3);
+  --card-bg-hover: rgba(255, 255, 255, 0.5);
   --card-border: rgba(0, 0, 0, 0.15);
   --card-text: #171717;
   --card-text-secondary: #525252;
@@ -46,8 +46,8 @@
     --foreground: #ededed;
     
     /* Card Tokens - Dark Mode - More Transparent */
-    --card-bg: rgba(24, 24, 27, 0.5);
-    --card-bg-hover: rgba(24, 24, 27, 0.7);
+    --card-bg: rgba(24, 24, 27, 0.3);
+    --card-bg-hover: rgba(24, 24, 27, 0.5);
     --card-border: rgba(255, 255, 255, 0.15);
     --card-text: #ededed;
     --card-text-secondary: #a1a1aa;
