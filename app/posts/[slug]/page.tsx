@@ -1,10 +1,10 @@
-export default function PostPage({ 
+export default async function PostPage({ 
   params 
 }: { 
   params: Promise<{ slug: string }> 
 }) {
   // In Next.js 15+, params is a Promise
-  const { slug } = params as { slug: string };
+  const { slug } = await params;
   
   return (
     <div className="container mx-auto max-w-3xl px-8 py-16">
