@@ -7,9 +7,9 @@
 @layer components {
   /* Card Base Styles - Minimalistic Glass Effect */
   .card {
-    background: rgba(24, 24, 27, 0.2);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(24, 24, 27, 0.1);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
     border: none;
     box-shadow: none;
     color: var(--card-text);
@@ -22,7 +22,7 @@
 
   @media (prefers-color-scheme: light) {
     .card {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.1);
     }
   }
 
@@ -49,8 +49,8 @@
   .card-warning,
   .card-purple,
   .card-indigo {
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
     border: none;
     box-shadow: none;
     border-radius: 1rem;
@@ -61,49 +61,49 @@
   }
 
   .card-info {
-    background: rgba(59, 130, 246, 0.15);
+    background: rgba(59, 130, 246, 0.1);
     color: var(--info-text);
   }
 
   .card-success {
-    background: rgba(34, 197, 94, 0.15);
+    background: rgba(34, 197, 94, 0.1);
     color: var(--success-text);
   }
 
   .card-warning {
-    background: rgba(234, 179, 8, 0.15);
+    background: rgba(234, 179, 8, 0.1);
     color: var(--warning-text);
   }
 
   .card-purple {
-    background: rgba(168, 85, 247, 0.15);
+    background: rgba(168, 85, 247, 0.1);
     color: var(--purple-text);
   }
 
   .card-indigo {
-    background: rgba(99, 102, 241, 0.15);
+    background: rgba(99, 102, 241, 0.1);
     color: var(--indigo-text);
   }
 
   @media (prefers-color-scheme: light) {
     .card-info {
-      background: rgba(59, 130, 246, 0.12);
+      background: rgba(59, 130, 246, 0.08);
     }
 
     .card-success {
-      background: rgba(34, 197, 94, 0.12);
+      background: rgba(34, 197, 94, 0.08);
     }
 
     .card-warning {
-      background: rgba(234, 179, 8, 0.12);
+      background: rgba(234, 179, 8, 0.08);
     }
 
     .card-purple {
-      background: rgba(168, 85, 247, 0.12);
+      background: rgba(168, 85, 247, 0.08);
     }
 
     .card-indigo {
-      background: rgba(99, 102, 241, 0.12);
+      background: rgba(99, 102, 241, 0.08);
     }
   }
 
