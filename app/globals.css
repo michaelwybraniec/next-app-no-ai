@@ -411,6 +411,7 @@ body::after {
     position: relative;
     overflow: visible;
     will-change: backdrop-filter;
+    z-index: 1;
   }
 
   @media (prefers-color-scheme: light) {
