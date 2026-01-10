@@ -292,35 +292,57 @@ body::before {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(60px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(60px) saturate(180%) !important;
+  backdrop-filter: blur(40px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(200%) !important;
   z-index: 1;
   will-change: backdrop-filter;
 }
 
 .card-info {
-  background: var(--info-bg) !important;
+  background: rgba(59, 130, 246, 0.15) !important;
   color: var(--info-text) !important;
 }
 
 .card-success {
-  background: var(--success-bg) !important;
+  background: rgba(34, 197, 94, 0.15) !important;
   color: var(--success-text) !important;
 }
 
 .card-warning {
-  background: var(--warning-bg) !important;
+  background: rgba(234, 179, 8, 0.15) !important;
   color: var(--warning-text) !important;
 }
 
 .card-purple {
-  background: var(--purple-bg) !important;
+  background: rgba(168, 85, 247, 0.15) !important;
   color: var(--purple-text) !important;
 }
 
 .card-indigo {
-  background: var(--indigo-bg) !important;
+  background: rgba(99, 102, 241, 0.15) !important;
   color: var(--indigo-text) !important;
+}
+
+@media (prefers-color-scheme: light) {
+  .card-info {
+    background: rgba(59, 130, 246, 0.1) !important;
+  }
+
+  .card-success {
+    background: rgba(34, 197, 94, 0.1) !important;
+  }
+
+  .card-warning {
+    background: rgba(234, 179, 8, 0.1) !important;
+  }
+
+  .card-purple {
+    background: rgba(168, 85, 247, 0.1) !important;
+  }
+
+  .card-indigo {
+    background: rgba(99, 102, 241, 0.1) !important;
+  }
 }
 
 /* Liquid glass highlight for colored cards */
