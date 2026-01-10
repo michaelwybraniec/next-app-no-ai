@@ -114,45 +114,45 @@ export default function ClientDemoPage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-green-600 dark:text-green-400 font-bold">✓</span>
+              <span className="font-bold" style={{ color: 'var(--success-text)' }}>✓</span>
               <div>
-                <strong className="text-black dark:text-zinc-50">
+                <strong style={{ color: 'var(--foreground)' }}>
                   React Hooks:
                 </strong>
-                <p className="text-sm text-zinc-700 dark:text-zinc-300">
+                <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
                   useState, useEffect, useContext, useReducer, etc.
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-green-600 dark:text-green-400 font-bold">✓</span>
+              <span className="font-bold" style={{ color: 'var(--success-text)' }}>✓</span>
               <div>
-                <strong className="text-black dark:text-zinc-50">
+                <strong style={{ color: 'var(--foreground)' }}>
                   Event Handlers:
                 </strong>
-                <p className="text-sm text-zinc-700 dark:text-zinc-300">
+                <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
                   onClick, onChange, onSubmit, onFocus, etc.
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-green-600 dark:text-green-400 font-bold">✓</span>
+              <span className="font-bold" style={{ color: 'var(--success-text)' }}>✓</span>
               <div>
-                <strong className="text-black dark:text-zinc-50">
+                <strong style={{ color: 'var(--foreground)' }}>
                   Browser APIs:
                 </strong>
-                <p className="text-sm text-zinc-700 dark:text-zinc-300">
+                <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
                   localStorage, window, document, navigator, etc.
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-green-600 dark:text-green-400 font-bold">✓</span>
+              <span className="font-bold" style={{ color: 'var(--success-text)' }}>✓</span>
               <div>
-                <strong className="text-black dark:text-zinc-50">
+                <strong style={{ color: 'var(--foreground)' }}>
                   Third-party Libraries:
                 </strong>
-                <p className="text-sm text-zinc-700 dark:text-zinc-300">
+                <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
                   Libraries that require client-side execution
                 </p>
               </div>

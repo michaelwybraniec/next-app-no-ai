@@ -85,7 +85,7 @@ export default async function ApiDemoPage() {
 
       <div className="space-y-6">
         <section>
-          <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-4">
+          <h2 className="text-2xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
             API Response
           </h2>
           <div className="card-outline p-4">
