@@ -91,6 +91,30 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
+  
+  /* Spacing Scale - Maps to CSS variables */
+  --spacing-0: var(--space-0);
+  --spacing-0-5: var(--space-0-5);
+  --spacing-1: var(--space-1);
+  --spacing-1-5: var(--space-1-5);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+  --spacing-8: var(--space-8);
+  --spacing-9: var(--space-9);
+  --spacing-10: var(--space-10);
+  --spacing-12: var(--space-12);
+  --spacing-14: var(--space-14);
+  --spacing-16: var(--space-16);
+  --spacing-20: var(--space-20);
+  --spacing-24: var(--space-24);
+  --spacing-32: var(--space-32);
+  --spacing-40: var(--space-40);
+  --spacing-48: var(--space-48);
+  --spacing-64: var(--space-64);
 }
 
 /* ============================================================================
@@ -156,8 +180,8 @@ body::after {
     linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
     linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
     linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%);
-  background-size: 15px 15px;
-  background-position: 0 0, 0 7.5px, 7.5px -7.5px, -7.5px 0px;
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
   opacity: 0.6;
   pointer-events: none;
   z-index: -1;
@@ -265,7 +289,7 @@ body::after {
   code {
     background: var(--code-bg);
     color: var(--code-text);
-    padding: var(--space-0\.5) var(--space-1\.5);
+    padding: var(--space-0-5) var(--space-1-5);
     border-radius: var(--space-1);
     font-weight: var(--weight-medium);
   }
@@ -467,7 +491,7 @@ body::after {
     border: none;
     box-shadow: none;
     border-radius: 1rem;
-    padding: 1rem;
+    padding: var(--card-padding-sm);
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: visible;
