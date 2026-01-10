@@ -34,8 +34,8 @@
 
 async function getData() {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || (typeof window === 'undefined' ? 'http://localhost:3000' : '');
-    const url = baseUrl ? `${baseUrl}/api/hello` : '/api/hello';
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+    const url = `${baseUrl}/api/hello`;
     
     const res = await fetch(url, {
       cache: 'no-store',
