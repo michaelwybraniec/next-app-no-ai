@@ -179,8 +179,8 @@ body::before {
 /* Card Base Styles - Matte Glass Effect */
 .card {
   background: var(--card-bg) !important;
-  backdrop-filter: blur(40px) saturate(100%) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(100%) !important;
+  backdrop-filter: blur(40px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(120%) !important;
   border: none !important;
   box-shadow: none !important;
   color: var(--card-text) !important;
@@ -189,7 +189,7 @@ body::before {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
-  isolation: isolate;
+  z-index: 1;
 }
 
 /* Liquid glass highlight effect */
