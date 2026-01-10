@@ -177,11 +177,11 @@ body {
   height: 100%;
   /* Radial gradient from center - creates visible blur effect */
   background: 
-    radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+    radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: -1; /* Behind everything */
 }
 
 .page-layout-bg::after {
@@ -201,7 +201,7 @@ body {
   background-position: 0 0, 0 7.5px, 7.5px -7.5px, -7.5px 0px;
   opacity: 0.6;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1; /* Behind everything */
 }
 
 @media (prefers-color-scheme: light) {
@@ -236,7 +236,7 @@ body {
  * - No cross-context blur required - same as header behavior
  */
 .card {
-  background: rgba(24, 24, 27, 0.3) !important;
+  background: rgba(24, 24, 27, 0.2) !important; /* More transparent to show blur */
   backdrop-filter: blur(60px) saturate(200%) !important;
   -webkit-backdrop-filter: blur(60px) saturate(200%) !important;
   border: none !important;
@@ -248,6 +248,7 @@ body {
   position: relative;
   overflow: visible;
   will-change: backdrop-filter;
+  z-index: 1; /* Above background layers */
 }
 
 @media (prefers-color-scheme: light) {
