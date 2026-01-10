@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* CSS Layers for proper specificity control in Next.js
+ * 
+ * Layer order (lowest to highest specificity):
+ * 1. @layer base - Tailwind base styles
+ * 2. @layer components - Our custom components (cards, etc.)
+ * 3. @layer utilities - Tailwind utilities (highest)
+ * 
+ * This allows our custom card styles to override Tailwind defaults
+ * without using !important
+ */
+@layer components {
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -295,88 +307,89 @@ body::after {
   }
 }
 
-/* Outline Card Variant */
-.card-outline {
-  background: transparent !important;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: 1px solid var(--card-border) !important;
-  box-shadow: none !important;
-  color: var(--card-text) !important;
-  border-radius: 0.5rem;
-  padding: 1.5rem;
-  transition: border-color 0.2s ease;
-}
+  /* Outline Card Variant */
+  .card-outline {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid var(--card-border);
+    box-shadow: none;
+    color: var(--card-text);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    transition: border-color 0.2s ease;
+  }
 
 .card-outline:hover {
   border-color: var(--card-border);
   opacity: 0.9;
 }
 
-/* Info Card Variants - Glass Morphism Effect
- * Same stacking context architecture as .card
- */
-.card-info,
-.card-success,
-.card-warning,
-.card-purple,
-.card-indigo {
-  border: none !important;
-  box-shadow: none !important;
-  border-radius: 1rem;
-  padding: 1rem;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: visible;
-  backdrop-filter: blur(60px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(60px) saturate(200%) !important;
-  will-change: backdrop-filter;
-}
+  /* Info Card Variants - Glass Morphism Effect
+   * Same stacking context architecture as .card
+   */
+  .card-info,
+  .card-success,
+  .card-warning,
+  .card-purple,
+  .card-indigo {
+    border: none;
+    box-shadow: none;
+    border-radius: 1rem;
+    padding: 1rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: visible;
+    backdrop-filter: blur(60px) saturate(200%);
+    -webkit-backdrop-filter: blur(60px) saturate(200%);
+    will-change: backdrop-filter;
+  }
 
-.card-info {
-  background: rgba(59, 130, 246, 0.15) !important;
-  color: var(--info-text) !important;
-}
-
-.card-success {
-  background: rgba(34, 197, 94, 0.15) !important;
-  color: var(--success-text) !important;
-}
-
-.card-warning {
-  background: rgba(234, 179, 8, 0.15) !important;
-  color: var(--warning-text) !important;
-}
-
-.card-purple {
-  background: rgba(168, 85, 247, 0.15) !important;
-  color: var(--purple-text) !important;
-}
-
-.card-indigo {
-  background: rgba(99, 102, 241, 0.15) !important;
-  color: var(--indigo-text) !important;
-}
-
-@media (prefers-color-scheme: light) {
   .card-info {
-    background: rgba(59, 130, 246, 0.1) !important;
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--info-text);
   }
 
   .card-success {
-    background: rgba(34, 197, 94, 0.1) !important;
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--success-text);
   }
 
   .card-warning {
-    background: rgba(234, 179, 8, 0.1) !important;
+    background: rgba(234, 179, 8, 0.15);
+    color: var(--warning-text);
   }
 
   .card-purple {
-    background: rgba(168, 85, 247, 0.1) !important;
+    background: rgba(168, 85, 247, 0.15);
+    color: var(--purple-text);
   }
 
   .card-indigo {
-    background: rgba(99, 102, 241, 0.1) !important;
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--indigo-text);
+  }
+
+  @media (prefers-color-scheme: light) {
+    .card-info {
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .card-success {
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .card-warning {
+      background: rgba(234, 179, 8, 0.1);
+    }
+
+    .card-purple {
+      background: rgba(168, 85, 247, 0.1);
+    }
+
+    .card-indigo {
+      background: rgba(99, 102, 241, 0.1);
+    }
   }
 }
 
