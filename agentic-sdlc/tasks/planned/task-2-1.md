@@ -1,6 +1,6 @@
 # Task ID: 2.1
 # Title: Dynamic Route Example - 15 minutes
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: medium
 # Owner: Dev Team
 # Estimated Effort: 15 minutes

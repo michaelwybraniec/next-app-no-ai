@@ -1,6 +1,6 @@
 # Task ID: 2.2
 # Title: Posts List Page - 5 minutes
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: medium
 # Owner: Dev Team
 # Estimated Effort: 5 minutes
