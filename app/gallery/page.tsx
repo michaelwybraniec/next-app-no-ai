@@ -40,13 +40,13 @@ export default function Gallery() {
         Image Optimization Gallery
       </h1>
       
-      <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg mb-8 border border-green-200 dark:border-green-800">
-        <p className="text-sm text-green-800 dark:text-green-200 mb-2">
+      <div className="card-success mb-8">
+        <p className="text-sm mb-2">
           <strong>What's happening:</strong> All images on this page use{' '}
-          <code className="bg-green-100 dark:bg-green-800 px-1 rounded">next/image</code>{' '}
+          <code className="px-1 rounded opacity-80">next/image</code>{' '}
           which automatically optimizes them.
         </p>
-        <ul className="text-sm text-green-800 dark:text-green-200 space-y-1 list-disc list-inside">
+        <ul className="text-sm space-y-1 list-disc list-inside">
           <li>Check Network tab - images are served as WebP/AVIF</li>
           <li>Images lazy-load (except priority ones)</li>
           <li>No layout shift - dimensions are known</li>
@@ -82,12 +82,12 @@ export default function Gallery() {
         </div>
       </div>
 
-      <div className="bg-zinc-50 dark:bg-zinc-900 p-6 rounded-lg mt-8">
-        <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-4">
+      <div className="card mt-8">
+        <h2 className="text-2xl font-semibold text-primary mb-4">
           How to Use next/image
         </h2>
-        <div className="bg-zinc-100 dark:bg-zinc-800 p-4 rounded mb-4">
-          <pre className="text-sm text-zinc-900 dark:text-zinc-50 overflow-x-auto">
+        <div className="card-outline p-4 mb-4">
+          <pre className="text-sm text-primary overflow-x-auto">
 {`import Image from 'next/image';
 
 <Image
@@ -99,7 +99,7 @@ export default function Gallery() {
 />`}
           </pre>
         </div>
-        <div className="space-y-2 text-zinc-700 dark:text-zinc-300">
+        <div className="space-y-2 text-secondary">
           <p><strong>Required props:</strong> src, alt, width, height</p>
           <p><strong>Optional props:</strong> priority, quality, sizes, placeholder</p>
           <p><strong>Benefits:</strong> Automatic optimization, lazy loading, responsive images</p>

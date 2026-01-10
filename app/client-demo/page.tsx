@@ -49,16 +49,16 @@ export default function ClientDemoPage() {
       </p>
 
       <div className="space-y-8">
-        <section className="bg-zinc-50 dark:bg-zinc-900 p-6 rounded-lg">
-          <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-4">
+        <section className="card">
+          <h2 className="text-2xl font-semibold text-primary mb-4">
             Server Components vs Client Components
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-white dark:bg-zinc-800 p-4 rounded">
+            <div className="card-outline p-4">
               <h3 className="font-semibold text-green-600 dark:text-green-400 mb-2">
                 Server Components (Default)
               </h3>
-              <ul className="text-sm text-zinc-700 dark:text-zinc-300 space-y-1 list-disc list-inside">
+              <ul className="text-sm text-secondary space-y-1 list-disc list-inside">
                 <li>Render on the server</li>
                 <li>No JavaScript sent to client</li>
                 <li>Smaller bundle sizes</li>
@@ -67,11 +67,11 @@ export default function ClientDemoPage() {
                 <li>Can't use hooks or event handlers</li>
               </ul>
             </div>
-            <div className="bg-white dark:bg-zinc-800 p-4 rounded">
+            <div className="card-outline p-4">
               <h3 className="font-semibold text-blue-600 dark:text-blue-400 mb-2">
                 Client Components ('use client')
               </h3>
-              <ul className="text-sm text-zinc-700 dark:text-zinc-300 space-y-1 list-disc list-inside">
+              <ul className="text-sm text-secondary space-y-1 list-disc list-inside">
                 <li>Render in the browser</li>
                 <li>JavaScript sent to client</li>
                 <li>Can use React hooks</li>
@@ -97,8 +97,8 @@ export default function ClientDemoPage() {
           <InteractiveCounter />
         </section>
 
-        <section className="bg-zinc-50 dark:bg-zinc-900 p-6 rounded-lg">
-          <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-4">
+        <section className="card">
+          <h2 className="text-2xl font-semibold text-primary mb-4">
             When to Use 'use client'
           </h2>
           <div className="space-y-3">
@@ -160,11 +160,11 @@ export default function ClientDemoPage() {
           </div>
         </section>
 
-        <section className="bg-yellow-50 dark:bg-yellow-900/20 p-6 rounded-lg border border-yellow-200 dark:border-yellow-800">
-          <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-4">
+        <section className="card-warning">
+          <h2 className="text-2xl font-semibold mb-4">
             Best Practices
           </h2>
-          <ul className="space-y-2 text-zinc-700 dark:text-zinc-300">
+          <ul className="space-y-2">
             <li className="flex items-start gap-2">
               <span className="text-yellow-600 dark:text-yellow-400">→</span>
               <span>

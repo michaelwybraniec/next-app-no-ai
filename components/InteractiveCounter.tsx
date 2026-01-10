@@ -46,8 +46,8 @@ export default function InteractiveCounter() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-zinc-100 dark:bg-zinc-800 p-6 rounded-lg">
-        <h3 className="text-xl font-semibold text-black dark:text-zinc-50 mb-4">
+      <div className="card">
+        <h3 className="text-xl font-semibold text-primary mb-4">
           Interactive Counter
         </h3>
         <div className="flex items-center gap-4 mb-4">
@@ -80,11 +80,11 @@ export default function InteractiveCounter() {
         )}
       </div>
 
-      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border border-blue-200 dark:border-blue-800">
-        <h4 className="font-semibold text-blue-900 dark:text-blue-100 mb-2">
+      <div className="card-info">
+        <h4 className="font-semibold mb-2">
           Why 'use client' is needed:
         </h4>
-        <ul className="text-sm text-blue-800 dark:text-blue-200 space-y-1 list-disc list-inside">
+        <ul className="text-sm space-y-1 list-disc list-inside">
           <li>Uses useState for component state management</li>
           <li>Uses onClick event handlers for user interactions</li>
           <li>Uses useEffect for side effects (updating timestamp)</li>

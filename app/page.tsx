@@ -23,15 +23,15 @@ export default function Home() {
         </p>
       </div>
 
-      <div className="bg-zinc-50 dark:bg-zinc-900 p-6 rounded-lg mb-8">
-        <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-4">
+      <div className="card mb-8">
+        <h2 className="text-2xl font-semibold text-primary mb-4">
           What This Demo Shows
         </h2>
-        <p className="text-zinc-700 dark:text-zinc-300 mb-4">
+        <p className="text-secondary mb-4">
           This application demonstrates key Next.js 16.1.1 features and best practices.
           Each page is self-explanatory and shows different capabilities:
         </p>
-        <ul className="space-y-2 text-zinc-700 dark:text-zinc-300 list-disc list-inside">
+        <ul className="space-y-2 text-secondary list-disc list-inside">
           <li><strong>Server Components:</strong> Default rendering on the server (this page!)</li>
           <li><strong>Client Components:</strong> Interactive components with &apos;use client&apos;</li>
           <li><strong>Image Optimization:</strong> Automatic WebP/AVIF conversion</li>
@@ -44,58 +44,43 @@ export default function Home() {
       </div>
 
       <div className="grid md:grid-cols-2 gap-4">
-        <Link
-          href="/about"
-          className="p-6 bg-zinc-100 dark:bg-zinc-800 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
-        >
-          <h3 className="text-xl font-semibold text-black dark:text-zinc-50 mb-2">
+        <Link href="/about" className="card block">
+          <h3 className="text-xl font-semibold text-primary mb-2">
             About
           </h3>
-          <p className="text-zinc-600 dark:text-zinc-400">
+          <p className="text-secondary">
             Learn about Michael, AWP, and ONE-FRONT.COM
           </p>
         </Link>
-        <Link
-          href="/client-demo"
-          className="p-6 bg-zinc-100 dark:bg-zinc-800 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
-        >
-          <h3 className="text-xl font-semibold text-black dark:text-zinc-50 mb-2">
+        <Link href="/client-demo" className="card block">
+          <h3 className="text-xl font-semibold text-primary mb-2">
             Client Components
           </h3>
-          <p className="text-zinc-600 dark:text-zinc-400">
+          <p className="text-secondary">
             See when and why to use &apos;use client&apos;
           </p>
         </Link>
-        <Link
-          href="/gallery"
-          className="p-6 bg-zinc-100 dark:bg-zinc-800 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
-        >
-          <h3 className="text-xl font-semibold text-black dark:text-zinc-50 mb-2">
+        <Link href="/gallery" className="card block">
+          <h3 className="text-xl font-semibold text-primary mb-2">
             Image Optimization
           </h3>
-          <p className="text-zinc-600 dark:text-zinc-400">
+          <p className="text-secondary">
             Automatic image optimization with next/image
           </p>
         </Link>
-        <Link
-          href="/api-demo"
-          className="p-6 bg-zinc-100 dark:bg-zinc-800 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
-        >
-          <h3 className="text-xl font-semibold text-black dark:text-zinc-50 mb-2">
+        <Link href="/api-demo" className="card block">
+          <h3 className="text-xl font-semibold text-primary mb-2">
             API Routes
           </h3>
-          <p className="text-zinc-600 dark:text-zinc-400">
+          <p className="text-secondary">
             Serverless functions demonstration
           </p>
         </Link>
-        <Link
-          href="/posts"
-          className="p-6 bg-zinc-100 dark:bg-zinc-800 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
-        >
-          <h3 className="text-xl font-semibold text-black dark:text-zinc-50 mb-2">
+        <Link href="/posts" className="card block">
+          <h3 className="text-xl font-semibold text-primary mb-2">
             Dynamic Routing
           </h3>
-          <p className="text-zinc-600 dark:text-zinc-400">
+          <p className="text-secondary">
             File-based routing with dynamic segments
           </p>
         </Link>

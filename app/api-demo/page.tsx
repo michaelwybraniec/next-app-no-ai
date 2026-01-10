@@ -49,13 +49,13 @@ export default async function ApiDemoPage() {
         API Routes Demo
       </h1>
       
-      <div className="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg mb-8 border border-purple-200 dark:border-purple-800">
-        <p className="text-sm text-purple-800 dark:text-purple-200 mb-2">
+      <div className="card-purple mb-8">
+        <p className="text-sm mb-2">
           <strong>What's happening:</strong> This Server Component fetches data from{' '}
-          <code className="bg-purple-100 dark:bg-purple-800 px-1 rounded">/api/hello</code>{' '}
+          <code className="px-1 rounded opacity-80">/api/hello</code>{' '}
           which is a serverless function.
         </p>
-        <ul className="text-sm text-purple-800 dark:text-purple-200 space-y-1 list-disc list-inside">
+        <ul className="text-sm space-y-1 list-disc list-inside">
           <li>API route runs on the server (not in browser)</li>
           <li>No CORS issues (same origin)</li>
           <li>Can access environment variables, databases, etc.</li>
@@ -68,34 +68,34 @@ export default async function ApiDemoPage() {
           <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-4">
             API Response
           </h2>
-          <div className="bg-zinc-100 dark:bg-zinc-800 p-4 rounded">
-            <pre className="text-sm text-zinc-900 dark:text-zinc-50 overflow-x-auto">
+          <div className="card-outline p-4">
+            <pre className="text-sm text-primary overflow-x-auto">
               {JSON.stringify(data, null, 2)}
             </pre>
           </div>
         </section>
 
-        <section className="bg-zinc-50 dark:bg-zinc-900 p-6 rounded-lg">
-          <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-4">
+        <section className="card">
+          <h2 className="text-2xl font-semibold text-primary mb-4">
             How API Routes Work
           </h2>
           <div className="space-y-4">
             <div>
-              <h3 className="font-semibold text-black dark:text-zinc-50 mb-2">
+              <h3 className="font-semibold text-primary mb-2">
                 1. Create API Route File
               </h3>
-              <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded text-sm">
-                <code className="text-zinc-900 dark:text-zinc-50">
+              <div className="card-outline p-3 text-sm">
+                <code className="text-primary">
                   app/api/hello/route.ts
                 </code>
               </div>
             </div>
             <div>
-              <h3 className="font-semibold text-black dark:text-zinc-50 mb-2">
+              <h3 className="font-semibold text-primary mb-2">
                 2. Export HTTP Method Handler
               </h3>
-              <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded">
-                <pre className="text-sm text-zinc-900 dark:text-zinc-50 overflow-x-auto">
+              <div className="card-outline p-3">
+                <pre className="text-sm text-primary overflow-x-auto">
 {`import { NextResponse } from 'next/server';
 
 export async function GET() {
@@ -107,11 +107,11 @@ export async function GET() {
               </div>
             </div>
             <div>
-              <h3 className="font-semibold text-black dark:text-zinc-50 mb-2">
+              <h3 className="font-semibold text-primary mb-2">
                 3. Use in Server Components
               </h3>
-              <div className="bg-zinc-100 dark:bg-zinc-800 p-3 rounded">
-                <pre className="text-sm text-zinc-900 dark:text-zinc-50 overflow-x-auto">
+              <div className="card-outline p-3">
+                <pre className="text-sm text-primary overflow-x-auto">
 {`async function getData() {
   const res = await fetch('/api/hello');
   return res.json();
@@ -127,11 +127,11 @@ export default async function Page() {
           </div>
         </section>
 
-        <section className="bg-yellow-50 dark:bg-yellow-900/20 p-6 rounded-lg border border-yellow-200 dark:border-yellow-800">
-          <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-4">
+        <section className="card-warning">
+          <h2 className="text-2xl font-semibold mb-4">
             Benefits of API Routes
           </h2>
-          <ul className="space-y-2 text-zinc-700 dark:text-zinc-300">
+          <ul className="space-y-2">
             <li className="flex items-start gap-2">
               <span className="text-yellow-600 dark:text-yellow-400">✓</span>
               <span><strong>Zero Configuration:</strong> No need to set up separate API server</span>

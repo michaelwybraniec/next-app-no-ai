@@ -19,8 +19,8 @@ export default function About() {
         About Me
       </h1>
       
-      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg mb-8 border border-blue-200 dark:border-blue-800">
-        <p className="text-sm text-blue-800 dark:text-blue-200">
+      <div className="card-info mb-8">
+        <p className="text-sm">
           <strong>Note:</strong> This is a Server Component. It renders on the server,
           requires no client-side JavaScript, and is perfect for static content like this.
           Check the page source - all content is in the initial HTML!

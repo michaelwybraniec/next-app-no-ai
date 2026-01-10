@@ -3,6 +3,34 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* Card Tokens */
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-bg-hover: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(0, 0, 0, 0.1);
+  --card-text: #171717;
+  --card-text-secondary: #525252;
+  
+  /* Info Card Tokens (blue, green, yellow, purple, indigo) */
+  --info-bg: rgba(59, 130, 246, 0.1);
+  --info-border: rgba(59, 130, 246, 0.3);
+  --info-text: #1e40af;
+  
+  --success-bg: rgba(34, 197, 94, 0.1);
+  --success-border: rgba(34, 197, 94, 0.3);
+  --success-text: #166534;
+  
+  --warning-bg: rgba(234, 179, 8, 0.1);
+  --warning-border: rgba(234, 179, 8, 0.3);
+  --warning-text: #854d0e;
+  
+  --purple-bg: rgba(168, 85, 247, 0.1);
+  --purple-border: rgba(168, 85, 247, 0.3);
+  --purple-text: #6b21a8;
+  
+  --indigo-bg: rgba(99, 102, 241, 0.1);
+  --indigo-border: rgba(99, 102, 241, 0.3);
+  --indigo-text: #4338ca;
 }
 
 @theme inline {
@@ -16,6 +44,34 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    
+    /* Card Tokens - Dark Mode */
+    --card-bg: rgba(24, 24, 27, 0.7);
+    --card-bg-hover: rgba(24, 24, 27, 0.85);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --card-text: #ededed;
+    --card-text-secondary: #a1a1aa;
+    
+    /* Info Card Tokens - Dark Mode */
+    --info-bg: rgba(59, 130, 246, 0.15);
+    --info-border: rgba(59, 130, 246, 0.4);
+    --info-text: #93c5fd;
+    
+    --success-bg: rgba(34, 197, 94, 0.15);
+    --success-border: rgba(34, 197, 94, 0.4);
+    --success-text: #86efac;
+    
+    --warning-bg: rgba(234, 179, 8, 0.15);
+    --warning-border: rgba(234, 179, 8, 0.4);
+    --warning-text: #fde047;
+    
+    --purple-bg: rgba(168, 85, 247, 0.15);
+    --purple-border: rgba(168, 85, 247, 0.4);
+    --purple-text: #c084fc;
+    
+    --indigo-bg: rgba(99, 102, 241, 0.15);
+    --indigo-border: rgba(99, 102, 241, 0.4);
+    --indigo-text: #a5b4fc;
   }
 }
 
@@ -23,4 +79,104 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Card Base Styles */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: none;
+  box-shadow: none;
+  color: var(--card-text);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  transition: background 0.2s ease;
+}
+
+.card:hover {
+  background: var(--card-bg-hover);
+}
+
+/* Outline Card Variant */
+.card-outline {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--card-border);
+  box-shadow: none;
+  color: var(--card-text);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  transition: border-color 0.2s ease;
+}
+
+.card-outline:hover {
+  border-color: var(--card-border);
+  opacity: 0.9;
+}
+
+/* Info Card Variants */
+.card-info {
+  background: var(--info-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--info-border);
+  box-shadow: none;
+  color: var(--info-text);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.card-success {
+  background: var(--success-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--success-border);
+  box-shadow: none;
+  color: var(--success-text);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.card-warning {
+  background: var(--warning-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--warning-border);
+  box-shadow: none;
+  color: var(--warning-text);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.card-purple {
+  background: var(--purple-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--purple-border);
+  box-shadow: none;
+  color: var(--purple-text);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.card-indigo {
+  background: var(--indigo-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--indigo-border);
+  box-shadow: none;
+  color: var(--indigo-text);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+/* Text Utilities */
+.text-primary {
+  color: var(--card-text);
+}
+
+.text-secondary {
+  color: var(--card-text-secondary);
 }
