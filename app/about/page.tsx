@@ -15,14 +15,10 @@
 export default function AboutPage() {
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
-        About Me
-      </h1>
-      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
-        Learn about Michael, AWP (Agentic Workflow Protocol), and ONE-FRONT.COM.
-      </p>
+      <h1 className="mb-3">About Me</h1>
+      <p className="text-secondary mb-6">Learn about Michael, AWP (Agentic Workflow Protocol), and ONE-FRONT.COM.</p>
       
-      <div className="card-info mb-8">
+      <div className="card-info mb-6">
         <p className="text-sm mb-2">
           <strong>What's happening:</strong> This is a Server Component. It renders on the server,
           requires no client-side JavaScript, and is perfect for static content like this.
@@ -34,11 +30,9 @@ export default function AboutPage() {
         </ul>
       </div>
       
-      <div className="space-y-6">
+      <div className="space-y-4">
         <section className="card">
-          <h2 className="text-2xl font-semibold text-primary mb-4">
-            Michael
-          </h2>
+          <h2 className="text-xl font-semibold text-primary mb-2.5">Michael</h2>
           <p className="text-secondary">
             Hi, I'm Michael. I'm passionate about building modern web applications 
             and exploring innovative development workflows. I believe in creating 
@@ -48,10 +42,8 @@ export default function AboutPage() {
         </section>
 
         <section className="card">
-          <h2 className="text-2xl font-semibold text-primary mb-4">
-            AWP (Agentic Workflow Protocol)
-          </h2>
-          <p className="text-secondary mb-3">
+          <h2 className="text-xl font-semibold text-primary mb-2.5">AWP</h2>
+          <p className="text-secondary mb-2">
             AWP, or Agentic Workflow Protocol, is a structured approach to development 
             that emphasizes clear communication, systematic workflows, and collaborative 
             processes between human developers and AI assistants. It helps maintain 
@@ -66,10 +58,8 @@ export default function AboutPage() {
         </section>
 
         <section className="card">
-          <h2 className="text-2xl font-semibold text-primary mb-4">
-            ONE-FRONT.COM
-          </h2>
-          <p className="text-secondary mb-3">
+          <h2 className="text-xl font-semibold text-primary mb-2.5">ONE-FRONT.COM</h2>
+          <p className="text-secondary mb-2">
             ONE-FRONT.COM represents a unified approach to frontend development, bringing 
             together modern tools, best practices, and streamlined workflows. It's about 
             creating cohesive, performant, and user-friendly web experiences.

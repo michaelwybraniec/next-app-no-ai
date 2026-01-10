@@ -37,18 +37,16 @@ export default async function PostPage({
   
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
-        Post: {slug}
-      </h1>
-      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
+      <h1 className="mb-3">Post: {slug}</h1>
+      <p className="text-secondary mb-6">
         This page demonstrates dynamic route parameter extraction from the URL segment.
       </p>
       
-      <div className="card-indigo mb-8">
+      <div className="card-indigo mb-6">
         <p className="text-sm mb-2">
           <strong>Dynamic Route Active:</strong> The slug parameter "{slug}" was extracted from the URL.
         </p>
-        <ul className="text-sm space-y-1 list-disc list-inside">
+        <ul className="text-sm space-y-0.5 list-disc list-inside">
           <li>URL: <code className="px-1 rounded opacity-80">/posts/{slug}</code></li>
           <li>File: <code className="px-1 rounded opacity-80">app/posts/[slug]/page.tsx</code></li>
           <li>Parameter: <code className="px-1 rounded opacity-80">slug = "{slug}"</code></li>
@@ -56,16 +54,12 @@ export default async function PostPage({
         </ul>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         <section className="card">
-          <h2 className="text-2xl font-semibold text-primary mb-4">
-            How This Works
-          </h2>
-          <div className="space-y-4">
+          <h2 className="text-xl font-semibold text-primary mb-2.5">How This Works</h2>
+          <div className="space-y-3">
             <div>
-              <h3 className="font-semibold text-primary mb-2">
-                1. File Structure Creates Route
-              </h3>
+              <h3 className="font-semibold text-primary mb-1.5 text-sm">1. File Structure Creates Route</h3>
               <div className="card-outline p-3 text-sm font-mono text-primary">
                 app/posts/[slug]/page.tsx
               </div>
@@ -74,9 +68,7 @@ export default async function PostPage({
               </p>
             </div>
             <div>
-              <h3 className="font-semibold text-primary mb-2">
-                2. URL Matches Pattern
-              </h3>
+              <h3 className="font-semibold text-primary mb-1.5 text-sm">2. URL Matches Pattern</h3>
               <div className="card-outline p-3 text-sm font-mono text-primary">
                 /posts/{slug}
               </div>
@@ -85,9 +77,7 @@ export default async function PostPage({
               </p>
             </div>
             <div>
-              <h3 className="font-semibold text-primary mb-2">
-                3. Extract Parameter (Next.js 15+)
-              </h3>
+              <h3 className="font-semibold text-primary mb-1.5 text-sm">3. Extract Parameter</h3>
               <div className="card-outline p-3">
                 <pre className="text-sm text-primary overflow-x-auto">
 {`export default async function PostPage({ 
@@ -100,7 +90,7 @@ export default async function PostPage({
 }`}
                 </pre>
               </div>
-              <p className="text-sm mt-2" style={{ color: 'var(--card-text-secondary)' }}>
+              <p className="text-xs text-secondary mt-1.5">
                 Note: In Next.js 15+, params is a Promise - must await it
               </p>
             </div>
@@ -108,10 +98,8 @@ export default async function PostPage({
         </section>
 
         <section className="card-warning">
-          <h2 className="text-2xl font-semibold mb-4">
-            Dynamic Route Patterns
-          </h2>
-          <div className="space-y-3 text-sm">
+          <h2 className="text-xl font-semibold mb-2.5">Dynamic Route Patterns</h2>
+          <div className="space-y-2 text-sm">
             <div>
               <strong className="text-primary">Single Segment:</strong>
               <code className="px-2 py-1 rounded ml-2 opacity-80">[slug]</code>

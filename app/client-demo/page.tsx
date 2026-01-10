@@ -37,161 +37,184 @@ import InteractiveCounter from '@/components/InteractiveCounter';
 export default function ClientPage() {
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
-        Client Components
-      </h1>
-      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
-        This page demonstrates when and why you need{' '}
+      <h1 className="mb-3">Client Components</h1>
+      <p className="text-secondary mb-6">
+        When and why to use{' '}
         <code className="px-2 py-1 rounded" style={{ background: 'var(--code-bg)' }}>
           'use client'
         </code>{' '}
         in Next.js App Router.
       </p>
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         <section className="card">
-          <h2 className="text-2xl font-semibold text-primary mb-4">
-            Server Components vs Client Components
+          <h2 className="text-xl font-semibold text-primary mb-2.5">
+            Server vs Client Components
           </h2>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="card-outline p-4">
-              <h3 className="font-semibold mb-2" style={{ color: 'var(--success-text)' }}>
-                Server Components (Default)
-              </h3>
-              <ul className="text-sm text-secondary space-y-1 list-disc list-inside">
-                <li>Render on the server</li>
-                <li>No JavaScript sent to client</li>
-                <li>Smaller bundle sizes</li>
-                <li>Better SEO</li>
-                <li>Faster initial load</li>
-                <li>Can't use hooks or event handlers</li>
-              </ul>
-            </div>
-            <div className="card-outline p-4">
-              <h3 className="font-semibold mb-2" style={{ color: 'var(--info-text)' }}>
-                Client Components ('use client')
-              </h3>
-              <ul className="text-sm text-secondary space-y-1 list-disc list-inside">
-                <li>Render in the browser</li>
-                <li>JavaScript sent to client</li>
-                <li>Can use React hooks</li>
-                <li>Can handle user interactions</li>
-                <li>Can access browser APIs</li>
-                <li>Required for interactivity</li>
-              </ul>
-            </div>
+          
+          {/* Visual Comparison Table */}
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm" style={{ borderColor: 'var(--card-border)' }}>
+              <thead>
+                <tr style={{ borderBottom: '2px solid var(--card-border)' }}>
+                  <th className="text-left py-2 px-3 font-semibold text-xs" style={{ color: 'var(--foreground)' }}>
+                    What do you need to do?
+                  </th>
+                  <th className="text-center py-2 px-3 font-semibold text-xs" style={{ color: 'var(--foreground)' }}>
+                    Server Component
+                  </th>
+                  <th className="text-center py-2 px-3 font-semibold text-xs" style={{ color: 'var(--foreground)' }}>
+                    Client Component
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style={{ borderBottom: '1px solid var(--card-border)' }}>
+                  <td className="py-2 px-3 text-xs" style={{ color: 'var(--card-text)' }}>
+                    Fetch data
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: 'var(--success-text)' }}>✓</span>
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-base" style={{ color: 'var(--warning-text)' }}>⚠</span>
+                    <span className="text-[10px] block" style={{ color: 'var(--card-text-secondary)' }}>Not recommended</span>
+                  </td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid var(--card-border)' }}>
+                  <td className="py-2 px-3 text-xs" style={{ color: 'var(--card-text)' }}>
+                    Access backend resources (directly)
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: 'var(--success-text)' }}>✓</span>
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: '#ef4444' }}>✗</span>
+                  </td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid var(--card-border)' }}>
+                  <td className="py-2 px-3 text-xs" style={{ color: 'var(--card-text)' }}>
+                    Keep sensitive information on the server (access tokens, API keys, etc)
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: 'var(--success-text)' }}>✓</span>
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: '#ef4444' }}>✗</span>
+                  </td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid var(--card-border)' }}>
+                  <td className="py-2 px-3 text-xs" style={{ color: 'var(--card-text)' }}>
+                    Keep large dependencies on the server / Reduce client-side JavaScript
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: 'var(--success-text)' }}>✓</span>
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: '#ef4444' }}>✗</span>
+                  </td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid var(--card-border)' }}>
+                  <td className="py-2 px-3 text-xs" style={{ color: 'var(--card-text)' }}>
+                    Add interactivity and event listeners (
+                    <code className="px-1 py-0.5 rounded text-[10px]" style={{ background: 'var(--code-bg)' }}>
+                      onClick()
+                    </code>
+                    ,{' '}
+                    <code className="px-1 py-0.5 rounded text-[10px]" style={{ background: 'var(--code-bg)' }}>
+                      onChange()
+                    </code>
+                    , etc)
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: '#ef4444' }}>✗</span>
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: 'var(--success-text)' }}>✓</span>
+                  </td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid var(--card-border)' }}>
+                  <td className="py-2 px-3 text-xs" style={{ color: 'var(--card-text)' }}>
+                    Use State and Lifecycle Effects (
+                    <code className="px-1 py-0.5 rounded text-[10px]" style={{ background: 'var(--code-bg)' }}>
+                      useState()
+                    </code>
+                    ,{' '}
+                    <code className="px-1 py-0.5 rounded text-[10px]" style={{ background: 'var(--code-bg)' }}>
+                      useReducer()
+                    </code>
+                    ,{' '}
+                    <code className="px-1 py-0.5 rounded text-[10px]" style={{ background: 'var(--code-bg)' }}>
+                      useEffect()
+                    </code>
+                    , etc)
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: '#ef4444' }}>✗</span>
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: 'var(--success-text)' }}>✓</span>
+                  </td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid var(--card-border)' }}>
+                  <td className="py-2 px-3 text-xs" style={{ color: 'var(--card-text)' }}>
+                    Use browser-only APIs
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: '#ef4444' }}>✗</span>
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: 'var(--success-text)' }}>✓</span>
+                  </td>
+                </tr>
+                <tr style={{ borderBottom: '1px solid var(--card-border)' }}>
+                  <td className="py-2 px-3 text-xs" style={{ color: 'var(--card-text)' }}>
+                    Use custom hooks that depend on state, effects, or browser-only APIs
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: '#ef4444' }}>✗</span>
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: 'var(--success-text)' }}>✓</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2 px-3 text-xs" style={{ color: 'var(--card-text)' }}>
+                    Use{' '}
+                    <span className="px-1.5 py-0.5 rounded text-[10px]" style={{ background: 'var(--info-bg)', color: 'var(--info-text)' }}>
+                      React Class components
+                    </span>
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: '#ef4444' }}>✗</span>
+                  </td>
+                  <td className="text-center py-2 px-3">
+                    <span className="text-lg" style={{ color: 'var(--success-text)' }}>✓</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
-            Interactive Example
-          </h2>
-          <p className="mb-4" style={{ color: 'var(--card-text-secondary)' }}>
-            The counter below requires{' '}
-            <code className="px-2 py-1 rounded" style={{ background: 'var(--code-bg)' }}>
-              'use client'
-            </code>{' '}
-            because it uses:
-          </p>
+          <h2 className="text-xl font-semibold mb-3">Interactive Example</h2>
           <InteractiveCounter />
         </section>
 
-        <section className="card">
-          <h2 className="text-2xl font-semibold text-primary mb-4">
-            When to Use 'use client'
-          </h2>
-          <div className="space-y-3">
-            <div className="flex items-start gap-3">
-              <span className="font-bold" style={{ color: 'var(--success-text)' }}>✓</span>
-              <div>
-                <strong style={{ color: 'var(--foreground)' }}>
-                  Interactive Components:
-                </strong>
-                <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
-                  Buttons, forms, counters, dropdowns that respond to user input
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="font-bold" style={{ color: 'var(--success-text)' }}>✓</span>
-              <div>
-                <strong style={{ color: 'var(--foreground)' }}>
-                  React Hooks:
-                </strong>
-                <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
-                  useState, useEffect, useContext, useReducer, etc.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="font-bold" style={{ color: 'var(--success-text)' }}>✓</span>
-              <div>
-                <strong style={{ color: 'var(--foreground)' }}>
-                  Event Handlers:
-                </strong>
-                <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
-                  onClick, onChange, onSubmit, onFocus, etc.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="font-bold" style={{ color: 'var(--success-text)' }}>✓</span>
-              <div>
-                <strong style={{ color: 'var(--foreground)' }}>
-                  Browser APIs:
-                </strong>
-                <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
-                  localStorage, window, document, navigator, etc.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="font-bold" style={{ color: 'var(--success-text)' }}>✓</span>
-              <div>
-                <strong style={{ color: 'var(--foreground)' }}>
-                  Third-party Libraries:
-                </strong>
-                <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
-                  Libraries that require client-side execution
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="card-warning">
-          <h2 className="text-2xl font-semibold mb-4">
-            Best Practices
-          </h2>
-          <ul className="space-y-2">
+          <h2 className="text-xl font-semibold mb-2.5">Best Practices</h2>
+          <ul className="space-y-2 text-sm">
             <li className="flex items-start gap-2">
               <span style={{ color: 'var(--warning-text)' }}>→</span>
               <span>
-                <strong>Default to Server Components:</strong> Most components
-                should be Server Components for better performance
+                <strong>Keep Client Components small and focused:</strong> Create reusable Client Components and compose them in Server Components to minimize client-side JavaScript
               </span>
             </li>
             <li className="flex items-start gap-2">
               <span style={{ color: 'var(--warning-text)' }}>→</span>
               <span>
-                <strong>Use 'use client' only when needed:</strong> Mark
-                components as Client Components only when they require
-                interactivity or browser APIs
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span style={{ color: 'var(--warning-text)' }}>→</span>
-              <span>
-                <strong>Keep Client Components small:</strong> Create focused,
-                reusable Client Components and compose them in Server Components
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span style={{ color: 'var(--warning-text)' }}>→</span>
-              <span>
-                <strong>Place 'use client' at the top:</strong> The directive
-                must be the first line in the file
+                <strong>Use 'use client' only when necessary:</strong> Mark components as Client Components only when they require interactivity, hooks, or browser APIs
               </span>
             </li>
           </ul>

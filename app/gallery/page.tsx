@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import LazyImageDemo from '@/components/LazyImageDemo';
 
 /**
  * Gallery Page
@@ -36,24 +37,22 @@ import Image from 'next/image';
 export default function GalleryPage() {
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
-        Image Optimization Gallery
-      </h1>
-      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
-        This page demonstrates Next.js automatic image optimization using{' '}
+      <h1 className="mb-3">Image Gallery</h1>
+      <p className="text-secondary mb-6">
+        Next.js automatic image optimization with{' '}
         <code className="px-2 py-1 rounded" style={{ background: 'var(--code-bg)' }}>
           next/image
-        </code>{' '}
-        with automatic format conversion and lazy loading.
+        </code>
+        .
       </p>
       
-      <div className="card-success mb-8">
+      <div className="card-success mb-6">
         <p className="text-sm mb-2">
-          <strong>What's happening:</strong> All images on this page use{' '}
+          <strong>What&apos;s happening:</strong> All images on this page use{' '}
           <code className="px-1 rounded opacity-80">next/image</code>{' '}
           which automatically optimizes them.
         </p>
-        <ul className="text-sm space-y-1 list-disc list-inside">
+        <ul className="text-sm space-y-0.5 list-disc list-inside">
           <li>Check Network tab - images are served as WebP/AVIF</li>
           <li>Images lazy-load (except priority ones)</li>
           <li>No layout shift - dimensions are known</li>
@@ -61,11 +60,10 @@ export default function GalleryPage() {
         </ul>
       </div>
 
-      <div className="space-y-6 mb-8">
+      <div className="space-y-4 mb-6">
         <div className="card-outline p-4">
-          <p className="text-sm mb-2" style={{ color: 'var(--card-text-secondary)' }}>
-            <strong>Priority Image (Above the fold):</strong> Loads immediately on page load
-          </p>
+          <h3 className="text-sm font-semibold text-primary mb-2">Priority Image</h3>
+          <p className="text-xs text-secondary mb-2">Loads immediately on page load</p>
           <Image
             src="/next.svg"
             alt="Next.js Logo - Priority"
@@ -77,34 +75,58 @@ export default function GalleryPage() {
         </div>
         
         <div className="card-outline p-8 text-center" style={{ minHeight: '80vh' }}>
-          <p className="text-lg mb-4" style={{ color: 'var(--card-text-secondary)' }}>
+          <p className="text-base text-secondary mb-3">
             ⬇️ Scroll down to see the lazy-loaded image below ⬇️
           </p>
-          <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
+          <p className="text-sm text-secondary">
             This spacer ensures the next image is below the viewport.<br/>
             Open DevTools Network tab and watch for the image request when you scroll.
           </p>
         </div>
         
-        <div className="card-outline p-4">
-          <p className="text-sm mb-2" style={{ color: 'var(--card-text-secondary)' }}>
-            <strong>Lazy-loaded Image (Below the fold):</strong> Only loads when scrolled into view
+        <LazyImageDemo
+          src="/vercel.svg"
+          alt="Vercel Logo - Lazy Loaded"
+          width={400}
+          height={200}
+          className="invert"
+          label="Lazy-loaded Image 1"
+        />
+        
+        <div className="card-outline p-8 text-center" style={{ minHeight: '50vh' }}>
+          <p className="text-sm text-secondary">
+            More spacer to ensure next images are below viewport
           </p>
-          <Image
-            src="/vercel.svg"
-            alt="Vercel Logo - Lazy Loaded"
-            width={400}
-            height={200}
-            className="invert"
-          />
         </div>
+        
+        <LazyImageDemo
+          src="/globe.svg"
+          alt="Globe - Lazy Loaded"
+          width={400}
+          height={200}
+          className="invert"
+          label="Lazy-loaded Image 2"
+        />
+        
+        <div className="card-outline p-8 text-center" style={{ minHeight: '50vh' }}>
+          <p className="text-sm text-secondary">
+            Another spacer
+          </p>
+        </div>
+        
+        <LazyImageDemo
+          src="/window.svg"
+          alt="Window - Lazy Loaded"
+          width={400}
+          height={200}
+          className="invert"
+          label="Lazy-loaded Image 3"
+        />
       </div>
 
-      <div className="card mt-8">
-        <h2 className="text-2xl font-semibold text-primary mb-4">
-          How to Use next/image
-        </h2>
-        <div className="card-outline p-4 mb-4">
+      <div className="card mt-6">
+        <h2 className="text-xl font-semibold text-primary mb-2.5">How to Use next/image</h2>
+        <div className="card-outline p-3 mb-3">
           <pre className="text-sm text-primary overflow-x-auto">
 {`import Image from 'next/image';
 
@@ -117,7 +139,7 @@ export default function GalleryPage() {
 />`}
           </pre>
         </div>
-        <div className="space-y-2 text-secondary">
+        <div className="space-y-1 text-secondary text-sm">
           <p><strong>Required props:</strong> src, alt, width, height</p>
           <p><strong>Optional props:</strong> priority, quality, sizes, placeholder</p>
           <p><strong>Benefits:</strong> Automatic optimization, lazy loading, responsive images</p>

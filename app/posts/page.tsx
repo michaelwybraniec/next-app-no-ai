@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import PostCard from '@/components/PostCard';
 
 /**
  * Posts Page
@@ -33,81 +33,32 @@ export default function PostsPage() {
   
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
-        Dynamic Routing
-      </h1>
-      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
-        This page demonstrates Next.js file-based routing with dynamic segments and parameter extraction.
-      </p>
-      
-      <div className="card-indigo mb-8">
-        <p className="text-sm mb-2">
-          <strong>What's happening:</strong> This page lists posts that link to dynamic routes.
-          Each link goes to <code className="px-1 rounded opacity-80">/posts/[slug]</code>{' '}
-          where [slug] is a dynamic segment.
-        </p>
-        <ul className="text-sm space-y-1 list-disc list-inside">
-          <li>File structure: <code>app/posts/[slug]/page.tsx</code></li>
-          <li>URL pattern: <code>/posts/:slug</code></li>
-          <li>Automatic code splitting per route</li>
-          <li>Type-safe parameter extraction</li>
-        </ul>
-      </div>
+      <h1 className="mb-3">Dynamic Routing</h1>
+      <p className="text-secondary mb-6">Next.js file-based routing with dynamic segments.</p>
 
-      <div className="space-y-6">
-        <section className="card">
-          <h2 className="text-2xl font-semibold text-primary mb-4">
-            Available Posts
-          </h2>
-          <p className="text-secondary mb-6">
-            Click on any post to see dynamic routing in action:
-          </p>
-          <ul className="space-y-3">
+      <div className="space-y-4">
+        <section>
+          <h2 className="text-xl font-semibold text-primary mb-2.5">Available Posts</h2>
+          <ul className="flex flex-col md:flex-row gap-4">
             {posts.map((slug) => (
-              <li key={slug}>
-                <Link
-                  href={`/posts/${slug}`}
-                  className="text-lg transition-opacity block card-outline p-4"
-                  style={{ color: 'var(--link-color)' }}
-                >
-                  {slug} →
-                </Link>
+              <li key={slug} className="flex-1">
+                <PostCard slug={slug} />
               </li>
             ))}
           </ul>
         </section>
 
         <section className="card">
-          <h2 className="text-2xl font-semibold text-primary mb-4">
-            How Dynamic Routing Works
-          </h2>
-          <div className="space-y-4">
+          <h2 className="text-xl font-semibold text-primary mb-2.5">How It Works</h2>
+          <div className="space-y-3">
             <div>
-              <h3 className="font-semibold text-primary mb-2">
-                1. File Structure
-              </h3>
+              <h3 className="font-semibold text-primary mb-1.5 text-sm">File Structure</h3>
               <div className="card-outline p-3 text-sm font-mono">
-                app/<br/>
-                └── posts/<br/>
-                    ├── page.tsx          → /posts<br/>
-                    └── [slug]/<br/>
-                        └── page.tsx       → /posts/:slug
+                app/posts/[slug]/page.tsx → /posts/:slug
               </div>
             </div>
             <div>
-              <h3 className="font-semibold text-primary mb-2">
-                2. Route Matching
-              </h3>
-              <ul className="text-sm text-secondary space-y-1 list-disc list-inside">
-                <li><code>/posts</code> → matches <code>app/posts/page.tsx</code></li>
-                <li><code>/posts/hello-world</code> → matches <code>app/posts/[slug]/page.tsx</code> with slug="hello-world"</li>
-                <li><code>/posts/nextjs-demo</code> → matches <code>app/posts/[slug]/page.tsx</code> with slug="nextjs-demo"</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold text-primary mb-2">
-                3. Parameter Extraction
-              </h3>
+              <h3 className="font-semibold text-primary mb-1.5 text-sm">Parameter Extraction</h3>
               <div className="card-outline p-3">
                 <pre className="text-sm text-primary overflow-x-auto">
 {`export default async function PostPage({ 
@@ -116,10 +67,12 @@ export default function PostsPage() {
   params: Promise<{ slug: string }> 
 }) {
   const { slug } = await params;
-  // slug = "hello-world" for /posts/hello-world
 }`}
                 </pre>
               </div>
+              <p className="text-xs text-secondary mt-1.5">
+                Note: In Next.js 15+, params is a Promise - must await it
+              </p>
             </div>
           </div>
         </section>
@@ -127,4 +80,5 @@ export default function PostsPage() {
     </div>
   );
 }
+
 

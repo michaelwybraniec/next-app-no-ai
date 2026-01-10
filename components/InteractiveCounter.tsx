@@ -45,12 +45,10 @@ export default function InteractiveCounter() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div className="card">
-        <h3 className="text-xl font-semibold text-primary mb-4">
-          Interactive Counter
-        </h3>
-        <div className="flex items-center gap-4 mb-4">
+        <h3 className="text-xl font-semibold text-primary mb-2.5">Interactive Counter</h3>
+        <div className="flex items-center gap-4 mb-3">
           <button
             onClick={decrement}
             className="px-4 py-2 rounded"
@@ -58,7 +56,7 @@ export default function InteractiveCounter() {
           >
             -
           </button>
-          <span className="text-3xl font-bold min-w-[60px] text-center" style={{ color: 'var(--foreground)' }}>
+          <span className="text-2xl font-bold min-w-[60px] text-center" style={{ color: 'var(--foreground)' }}>
             {count}
           </span>
           <button
@@ -77,17 +75,15 @@ export default function InteractiveCounter() {
           Reset
         </button>
         {lastUpdated && (
-          <p className="text-sm mt-4" style={{ color: 'var(--card-text-secondary)' }}>
+          <p className="text-sm text-secondary mt-3">
             Last updated: {lastUpdated}
           </p>
         )}
       </div>
 
       <div className="card-info">
-        <h4 className="font-semibold mb-2">
-          Why 'use client' is needed:
-        </h4>
-        <ul className="text-sm space-y-1 list-disc list-inside">
+        <h4 className="font-semibold mb-1.5 text-sm">Why 'use client' is needed:</h4>
+        <ul className="text-sm space-y-0.5 list-disc list-inside">
           <li>Uses useState for component state management</li>
           <li>Uses onClick event handlers for user interactions</li>
           <li>Uses useEffect for side effects (updating timestamp)</li>

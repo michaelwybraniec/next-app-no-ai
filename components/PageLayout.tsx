@@ -17,9 +17,9 @@ export default function PageLayout({ children }: PageLayoutProps) {
   return (
     <div className="flex flex-col" style={{ minHeight: '100vh', background: 'transparent' }}>
       <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)] border-b border-transparent">
-        <div className="container mx-auto px-4 py-4">
+        <div className="container mx-auto" style={{ paddingLeft: 'var(--nav-padding-x)', paddingRight: 'var(--nav-padding-x)', paddingTop: 'var(--nav-padding-y)', paddingBottom: 'var(--nav-padding-y)' }}>
           <nav className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-3">
+            <Link href="/" className="flex items-center" style={{ gap: 'var(--space-3)' }}>
               <span className="text-xl font-semibold" style={{ color: 'var(--foreground)' }}>
                 Zendecoder
               </span>
@@ -28,7 +28,7 @@ export default function PageLayout({ children }: PageLayoutProps) {
                 Decoding Technology Architecture and Dependencies
               </span>
             </Link>
-            <div className="flex gap-6 flex-wrap">
+            <div className="flex flex-wrap" style={{ gap: 'var(--nav-gap)' }}>
               <NavLink href="/" icon={homeIcon}>
                 <span className="sr-only">Home</span>
               </NavLink>
@@ -55,9 +55,9 @@ export default function PageLayout({ children }: PageLayoutProps) {
         </div>
       </header>
 
-      <main className="flex-1 pt-[73px]">{children}</main>
+      <main className="flex-1" style={{ paddingTop: 'var(--page-padding-top)' }}>{children}</main>
 
-      <footer className="backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)] border-t border-transparent py-6 text-center relative">
+      <footer className="backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)] border-t border-transparent text-center relative" style={{ paddingTop: 'var(--space-6)', paddingBottom: 'var(--space-6)' }}>
         <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
           &copy; 2024 ONE-FRONT.COM
         </p>

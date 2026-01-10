@@ -18,23 +18,23 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Zencoder",
-    template: "%s | Zencoder",
+    default: "Zendecoder",
+    template: "%s | Zendecoder",
   },
-  description: "Welcome to Zencoder - Modern web development",
+  description: "Zendecoder - Decoding Technology Architecture and Dependencies. Modern web development with Next.js and React.",
   keywords: ["Next.js", "React", "Web Development"],
   authors: [{ name: "Michael" }],
   openGraph: {
-    title: "Zencoder",
-    description: "Welcome to Zencoder",
-    url: "https://zencoder.com",
-    siteName: "Zencoder",
+    title: "Zendecoder",
+    description: "Decoding Technology Architecture and Dependencies",
+    url: "https://zendecoder.com",
+    siteName: "Zendecoder",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Zencoder",
-    description: "Welcome to Zencoder",
+    title: "Zendecoder",
+    description: "Decoding Technology Architecture and Dependencies",
   },
 };
 

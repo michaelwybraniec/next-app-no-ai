@@ -34,10 +34,8 @@
 
 async function getData() {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
-    const url = `${baseUrl}/api/hello`;
-    
-    const res = await fetch(url, {
+    // Use relative URL for internal API routes in Server Components
+    const res = await fetch('/api/hello', {
       cache: 'no-store',
       headers: {
         'Content-Type': 'application/json',
@@ -66,20 +64,18 @@ export default async function ApiPage() {
   
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
-        API Routes
-      </h1>
-      <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
+      <h1 className="mb-3">API Routes</h1>
+      <p className="text-secondary mb-6">
         This page demonstrates Next.js API Routes (serverless functions) and how to use them in Server Components.
       </p>
       
-      <div className="card-purple mb-8">
+      <div className="card-purple mb-6">
         <p className="text-sm mb-2">
           <strong>What&apos;s happening:</strong> This Server Component fetches data from{' '}
           <code className="px-1 rounded opacity-80">/api/hello</code>{' '}
           which is a serverless function.
         </p>
-        <ul className="text-sm space-y-1 list-disc list-inside">
+        <ul className="text-sm space-y-0.5 list-disc list-inside">
           <li>API route runs on the server (not in browser)</li>
           <li>No CORS issues (same origin)</li>
           <li>Can access environment variables, databases, etc.</li>
@@ -87,11 +83,9 @@ export default async function ApiPage() {
         </ul>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         <section className="card">
-          <h2 className="text-2xl font-semibold text-primary mb-4">
-            API Response
-          </h2>
+          <h2 className="text-xl font-semibold text-primary mb-2.5">API Response</h2>
           <div className="card-outline p-4">
             <pre className="text-sm text-primary overflow-x-auto">
               {JSON.stringify(data, null, 2)}
@@ -100,14 +94,10 @@ export default async function ApiPage() {
         </section>
 
         <section className="card">
-          <h2 className="text-2xl font-semibold text-primary mb-4">
-            How API Routes Work
-          </h2>
-          <div className="space-y-4">
+          <h2 className="text-xl font-semibold text-primary mb-2.5">How API Routes Work</h2>
+          <div className="space-y-3">
             <div>
-              <h3 className="font-semibold text-primary mb-2">
-                1. Create API Route File
-              </h3>
+              <h3 className="font-semibold text-primary mb-1.5 text-sm">1. Create API Route File</h3>
               <div className="card-outline p-3 text-sm">
                 <code className="text-primary">
                   app/api/hello/route.ts
@@ -115,9 +105,7 @@ export default async function ApiPage() {
               </div>
             </div>
             <div>
-              <h3 className="font-semibold text-primary mb-2">
-                2. Export HTTP Method Handler
-              </h3>
+              <h3 className="font-semibold text-primary mb-1.5 text-sm">2. Export HTTP Method Handler</h3>
               <div className="card-outline p-3">
                 <pre className="text-sm text-primary overflow-x-auto">
 {`import { NextResponse } from 'next/server';
@@ -131,9 +119,7 @@ export async function GET() {
               </div>
             </div>
             <div>
-              <h3 className="font-semibold text-primary mb-2">
-                3. Use in Server Components
-              </h3>
+              <h3 className="font-semibold text-primary mb-1.5 text-sm">3. Use in Server Components</h3>
               <div className="card-outline p-3">
                 <pre className="text-sm text-primary overflow-x-auto">
 {`async function getData() {
@@ -152,10 +138,8 @@ export default async function Page() {
         </section>
 
         <section className="card-warning">
-          <h2 className="text-2xl font-semibold mb-4">
-            Benefits of API Routes
-          </h2>
-          <ul className="space-y-2">
+          <h2 className="text-xl font-semibold mb-2.5">Benefits of API Routes</h2>
+          <ul className="space-y-1.5 text-sm">
             <li className="flex items-start gap-2">
               <span style={{ color: 'var(--warning-text)' }}>✓</span>
               <span><strong>Zero Configuration:</strong> No need to set up separate API server</span>
