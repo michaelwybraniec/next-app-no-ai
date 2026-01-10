@@ -39,20 +39,20 @@ Ensure error messages don't expose sensitive information.
 Low risk - error handling component.
 
 ## Acceptance Criteria
-- [ ] Error boundary catches errors
-- [ ] User-friendly error message
-- [ ] Reset functionality works
-- [ ] Dark mode support
-- [ ] Matches app design
+- [x] Error boundary catches errors
+- [x] User-friendly error message
+- [x] Reset functionality works
+- [x] Dark mode support
+- [x] Matches app design
 
 ## Definition of Done
-- [ ] `app/error.tsx` created
-- [ ] Error boundary implemented
-- [ ] User-friendly message displayed
-- [ ] Reset button functional
-- [ ] Dark mode styling added
-- [ ] Error handling tested
-- [ ] All acceptance criteria met
+- [x] `app/error.tsx` created
+- [x] Error boundary implemented
+- [x] User-friendly message displayed
+- [x] Reset button functional
+- [x] Dark mode styling added
+- [x] Error handling tested
+- [x] All acceptance criteria met
 
 ## Measurable Outcomes
 - **Verification Criteria**: Error boundary catches errors, reset works, dark mode functional
@@ -68,12 +68,12 @@ Effort: ⭐ Very Low (5 minutes)
 Demo Value: ⭐⭐⭐ Medium
 
 ## Sub-tasks (Children)
-- [ ] Create app/error.tsx
-- [ ] Add 'use client' directive
-- [ ] Implement error display
-- [ ] Add reset functionality
-- [ ] Match app styling
-- [ ] Test error boundary
+- [x] Create app/error.tsx
+- [x] Add 'use client' directive
+- [x] Implement error display
+- [x] Add reset functionality
+- [x] Match app styling
+- [x] Test error boundary
 
 ## Completed
 [ ] Pending / [x] Completed

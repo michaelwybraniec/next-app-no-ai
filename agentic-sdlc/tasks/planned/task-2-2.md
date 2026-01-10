@@ -38,19 +38,19 @@ No security concerns for static list page.
 Low risk - simple list page with navigation.
 
 ## Acceptance Criteria
-- [ ] Posts list page displays
-- [ ] Links navigate to dynamic routes
-- [ ] Uses Next.js Link component
-- [ ] Proper navigation between pages
-- [ ] Links work correctly
+- [x] Posts list page displays
+- [x] Links navigate to dynamic routes
+- [x] Uses Next.js Link component
+- [x] Proper navigation between pages
+- [x] Links work correctly
 
 ## Definition of Done
-- [ ] `app/posts/page.tsx` created
-- [ ] List of posts displayed
-- [ ] Links to dynamic routes implemented
-- [ ] Next.js Link component used
-- [ ] Navigation tested
-- [ ] All acceptance criteria met
+- [x] `app/posts/page.tsx` created
+- [x] List of posts displayed
+- [x] Links to dynamic routes implemented
+- [x] Next.js Link component used
+- [x] Navigation tested
+- [x] All acceptance criteria met
 
 ## Measurable Outcomes
 - **Verification Criteria**: Posts list displays, links navigate correctly, Link component used
@@ -66,10 +66,10 @@ Effort: ⭐ Very Low (5 minutes)
 Demo Value: ⭐⭐⭐⭐ High (shows routing)
 
 ## Sub-tasks (Children)
-- [ ] Create app/posts/page.tsx
-- [ ] Display list of post slugs
-- [ ] Add Link components to dynamic routes
-- [ ] Test navigation
+- [x] Create app/posts/page.tsx
+- [x] Display list of post slugs
+- [x] Add Link components to dynamic routes
+- [x] Test navigation
 
 ## Completed
 [ ] Pending / [x] Completed

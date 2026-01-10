@@ -23,7 +23,18 @@ Based on DEMO_FEATURES.md implementation plan.
 
 ## Completed Tasks
 
-*No completed tasks yet*
+- [x] [Epic 1: Phase 1 - Core Features (30 minutes)](tasks/planned/task-1.md)
+  - [x] [Task 1.1: Enhanced Metadata (SEO) - 5 minutes](tasks/planned/task-1-1.md)
+  - [x] [Task 1.2: API Route - 10 minutes](tasks/planned/task-1-2.md)
+  - [x] [Task 1.3: Image Optimization Demo - 10 minutes](tasks/planned/task-1-3.md)
+
+- [x] [Epic 2: Phase 2 - Routing Demo (20 minutes)](tasks/planned/task-2.md)
+  - [x] [Task 2.1: Dynamic Route Example - 15 minutes](tasks/planned/task-2-1.md)
+  - [x] [Task 2.2: Posts List Page - 5 minutes](tasks/planned/task-2-2.md)
+
+- [x] [Epic 3: Phase 3 - UX Polish (10 minutes)](tasks/planned/task-3.md)
+  - [x] [Task 3.1: Loading State - 5 minutes](tasks/planned/task-3-1.md)
+  - [x] [Task 3.2: Error Boundary - 5 minutes](tasks/planned/task-3-2.md)
 
 ---
 
