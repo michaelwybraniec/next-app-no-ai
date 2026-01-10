@@ -4,9 +4,9 @@
   --background: #ffffff;
   --foreground: #171717;
   
-  /* Card Tokens */
-  --card-bg: rgba(255, 255, 255, 0.8);
-  --card-bg-hover: rgba(255, 255, 255, 0.9);
+  /* Card Tokens - More Transparent for Better Blur */
+  --card-bg: rgba(255, 255, 255, 0.5);
+  --card-bg-hover: rgba(255, 255, 255, 0.7);
   --card-border: rgba(0, 0, 0, 0.15);
   --card-text: #171717;
   --card-text-secondary: #525252;
@@ -45,9 +45,9 @@
     --background: #0a0a0a;
     --foreground: #ededed;
     
-    /* Card Tokens - Dark Mode */
-    --card-bg: rgba(24, 24, 27, 0.8);
-    --card-bg-hover: rgba(24, 24, 27, 0.9);
+    /* Card Tokens - Dark Mode - More Transparent */
+    --card-bg: rgba(24, 24, 27, 0.5);
+    --card-bg-hover: rgba(24, 24, 27, 0.7);
     --card-border: rgba(255, 255, 255, 0.15);
     --card-text: #ededed;
     --card-text-secondary: #a1a1aa;
@@ -163,21 +163,61 @@ body::before {
   }
 }
 
-/* Card Base Styles */
+/* Card Base Styles - Glossy Blur Effect */
 .card {
   background: var(--card-bg) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: none !important;
-  box-shadow: none !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
   color: var(--card-text) !important;
   border-radius: 0.5rem;
   padding: 1.5rem;
-  transition: background 0.2s ease;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  pointer-events: none;
 }
 
 .card:hover {
   background: var(--card-bg-hover) !important;
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 12px 40px 0 rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 
+      0 8px 32px 0 rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1) !important;
+  }
+  
+  .card::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  }
+  
+  .card:hover {
+    box-shadow: 
+      0 12px 40px 0 rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.15) !important;
+  }
 }
 
 /* Outline Card Variant */
@@ -198,60 +238,100 @@ body::before {
   opacity: 0.9;
 }
 
-/* Info Card Variants */
+/* Info Card Variants - Glossy Blur */
 .card-info {
   background: var(--info-bg) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--info-border) !important;
-  box-shadow: none !important;
+  box-shadow: 
+    0 8px 32px 0 rgba(59, 130, 246, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
   color: var(--info-text) !important;
   border-radius: 0.5rem;
   padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.card-info:hover {
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
 }
 
 .card-success {
   background: var(--success-bg) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--success-border) !important;
-  box-shadow: none !important;
+  box-shadow: 
+    0 8px 32px 0 rgba(34, 197, 94, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
   color: var(--success-text) !important;
   border-radius: 0.5rem;
   padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.card-success:hover {
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
 }
 
 .card-warning {
   background: var(--warning-bg) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--warning-border) !important;
-  box-shadow: none !important;
+  box-shadow: 
+    0 8px 32px 0 rgba(234, 179, 8, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
   color: var(--warning-text) !important;
   border-radius: 0.5rem;
   padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.card-warning:hover {
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
 }
 
 .card-purple {
   background: var(--purple-bg) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--purple-border) !important;
-  box-shadow: none !important;
+  box-shadow: 
+    0 8px 32px 0 rgba(168, 85, 247, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
   color: var(--purple-text) !important;
   border-radius: 0.5rem;
   padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.card-purple:hover {
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
 }
 
 .card-indigo {
   background: var(--indigo-bg) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--indigo-border) !important;
-  box-shadow: none !important;
+  box-shadow: 
+    0 8px 32px 0 rgba(99, 102, 241, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
   color: var(--indigo-text) !important;
   border-radius: 0.5rem;
   padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.card-indigo:hover {
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
 }
 
 /* Typography Utilities */
