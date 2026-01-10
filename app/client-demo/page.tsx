@@ -48,7 +48,7 @@ export default function ClientDemoPage() {
         in Next.js App Router.
       </p>
 
-      <div className="space-y-8">
+      <div className="space-y-6">
         <section className="card">
           <h2 className="text-2xl font-semibold text-primary mb-4">
             Server Components vs Client Components

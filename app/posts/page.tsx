@@ -52,11 +52,11 @@ export default function PostsPage() {
       </div>
 
       <div className="space-y-6">
-        <section>
-          <h2 className="text-2xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
+        <section className="card">
+          <h2 className="text-2xl font-semibold text-primary mb-4">
             Available Posts
           </h2>
-          <p className="text-lg mb-6" style={{ color: 'var(--card-text-secondary)' }}>
+          <p className="text-secondary mb-6">
             Click on any post to see dynamic routing in action:
           </p>
           <ul className="space-y-3">
@@ -64,7 +64,7 @@ export default function PostsPage() {
               <li key={slug}>
                 <Link
                   href={`/posts/${slug}`}
-                  className="text-lg transition-opacity block card"
+                  className="text-lg transition-opacity block card-outline p-4"
                   style={{ color: 'var(--link-color)' }}
                 >
                   {slug} →

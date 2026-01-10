@@ -140,13 +140,13 @@ export default async function PostPage({
           </div>
         </section>
 
-        <div className="card-outline p-4">
+        <section className="card-outline p-4">
           <p className="text-sm text-secondary">
             <strong>Try it:</strong> Change the URL to{' '}
             <code className="px-1 rounded opacity-80">/posts/your-custom-slug</code>{' '}
             and see the page update with your custom slug value!
           </p>
-        </div>
+        </section>
       </div>
     </div>
   );
