@@ -15,7 +15,7 @@ const homeIcon = (
 
 export default function PageLayout({ children }: PageLayoutProps) {
   return (
-    <div className="flex flex-col relative z-10" style={{ minHeight: '100vh', background: 'transparent' }}>
+    <div className="flex flex-col relative" style={{ minHeight: '100vh', background: 'transparent', zIndex: 1 }}>
       <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)] border-b border-transparent">
         <div className="container mx-auto px-4 py-4">
           <nav className="flex items-center justify-between">

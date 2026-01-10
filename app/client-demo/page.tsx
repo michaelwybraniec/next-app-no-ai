@@ -1,4 +1,9 @@
+import type { Metadata } from 'next';
 import InteractiveCounter from '@/components/InteractiveCounter';
+
+export const metadata: Metadata = {
+  title: 'Client Components',
+};
 
 /**
  * Client Page
