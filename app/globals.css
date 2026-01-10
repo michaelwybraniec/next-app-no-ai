@@ -226,13 +226,14 @@ body {
 
 /* Card Base Styles - Glass Morphism Effect
  * 
- * Stacking Context Architecture:
- * - body::before: Background pattern (z-index: 0, position: fixed)
- * - Cards: Can blur body::before because PageLayout has no z-index isolation
- * - Header/Footer: Fixed positioning with z-50, always on top
+ * Stacking Context Architecture (FIXED):
+ * - PageLayout::before/after: Background layers (z-index: 0, position: fixed) - same context as cards
+ * - Cards: Can blur PageLayout::before/after because they're in the same stacking context ✅
+ * - Header/Footer: Fixed positioning with z-50, can blur PageLayout::before/after ✅
  * 
- * backdrop-filter requires elements to be in the same stacking context
- * or the blurred element must be behind the filtering element.
+ * backdrop-filter now works because:
+ * - Background layers and cards are both in PageLayout's stacking context
+ * - No cross-context blur required - same as header behavior
  */
 .card {
   background: rgba(24, 24, 27, 0.3) !important;
