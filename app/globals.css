@@ -148,7 +148,6 @@ body {
   line-height: var(--leading-normal);
   letter-spacing: var(--tracking-normal);
   font-weight: var(--weight-normal);
-  position: relative;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
