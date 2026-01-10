@@ -17,21 +17,18 @@ export default function HomePage() {
       <div className="text-center mb-12">
         <h1 className="text-5xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
           Welcome to Zencoder!
-        </h1>
+          </h1>
         <p className="text-xl mb-8" style={{ color: 'var(--card-text-secondary)' }}>
           A Next.js 16.1.1 Demo App showcasing modern web development features
         </p>
       </div>
 
-      <div className="card mb-8">
-        <h2 className="text-2xl font-semibold text-primary mb-4">
-          What This Demo Shows
-        </h2>
-        <p className="text-secondary mb-4">
-          This application demonstrates key Next.js 16.1.1 features and best practices.
-          Each page is self-explanatory and shows different capabilities:
+      <div className="card-success mb-8">
+        <p className="text-sm mb-2">
+          <strong>What's happening:</strong> This application demonstrates key Next.js 16.1.1 features and best practices.
+          Each page is self-explanatory and shows different capabilities.
         </p>
-        <ul className="space-y-2 text-secondary list-disc list-inside">
+        <ul className="text-sm space-y-1 list-disc list-inside">
           <li><strong>Server Components:</strong> Default rendering on the server (this page!)</li>
           <li><strong>Client Components:</strong> Interactive components with &apos;use client&apos;</li>
           <li><strong>Image Optimization:</strong> Automatic WebP/AVIF conversion</li>
@@ -84,7 +81,7 @@ export default function HomePage() {
             File-based routing with dynamic segments
           </p>
         </Link>
-      </div>
+        </div>
     </div>
   );
 }
