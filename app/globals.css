@@ -435,14 +435,14 @@ body::after {
 }
 
 
-/* Typography Utilities */
-.text-primary {
-  color: var(--card-text) !important;
-}
+  /* Typography Utilities */
+  .text-primary {
+    color: var(--card-text);
+  }
 
-.text-secondary {
-  color: var(--card-text-secondary) !important;
-}
+  .text-secondary {
+    color: var(--card-text-secondary);
+  }
 
 /* Headings - Compact Geek Typography */
 h1, h2, h3, h4, h5, h6 {
