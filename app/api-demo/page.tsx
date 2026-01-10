@@ -1,5 +1,5 @@
 /**
- * API Demo Page
+ * API Page
  * 
  * This page demonstrates Next.js API Routes (serverless functions).
  * 
@@ -61,13 +61,13 @@ async function getData() {
   }
 }
 
-export default async function ApiDemoPage() {
+export default async function ApiPage() {
   const data = await getData();
   
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
       <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
-        API Routes Demo
+        API Routes
       </h1>
       
       <div className="card-purple mb-8">

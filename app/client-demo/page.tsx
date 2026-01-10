@@ -1,7 +1,7 @@
 import InteractiveCounter from '@/components/InteractiveCounter';
 
 /**
- * Client Demo Page
+ * Client Page
  * 
  * This page demonstrates when and why you need 'use client' in Next.js.
  * 
@@ -34,11 +34,11 @@ import InteractiveCounter from '@/components/InteractiveCounter';
  *    - Create small, focused Client Components
  */
 
-export default function ClientDemoPage() {
+export default function ClientPage() {
   return (
     <div className="container mx-auto max-w-4xl px-8 py-16">
       <h1 className="text-4xl font-semibold mb-4" style={{ color: 'var(--foreground)' }}>
-        Client Components Demo
+        Client Components
       </h1>
       <p className="text-lg mb-8" style={{ color: 'var(--card-text-secondary)' }}>
         This page demonstrates when and why you need{' '}

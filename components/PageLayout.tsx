@@ -25,13 +25,13 @@ export default function PageLayout({ children }: PageLayoutProps) {
                 Gallery
               </Link>
               <Link href="/api-demo" style={{ color: 'var(--nav-text)' }} className="hover:opacity-70 transition-opacity">
-                API Demo
+                API
               </Link>
               <Link href="/posts" style={{ color: 'var(--nav-text)' }} className="hover:opacity-70 transition-opacity">
                 Posts
               </Link>
               <Link href="/client-demo" style={{ color: 'var(--nav-text)' }} className="hover:opacity-70 transition-opacity">
-                Client Demo
+                Client
               </Link>
             </div>
           </nav>
