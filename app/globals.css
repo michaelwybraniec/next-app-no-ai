@@ -5,8 +5,8 @@
   --foreground: #171717;
   
   /* Card Tokens - Matte Glass Effect */
-  --card-bg: rgba(255, 255, 255, 0.6);
-  --card-bg-hover: rgba(255, 255, 255, 0.7);
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-bg-hover: rgba(255, 255, 255, 0.85);
   --card-border: rgba(0, 0, 0, 0.15);
   --card-text: #171717;
   --card-text-secondary: #525252;
@@ -46,8 +46,8 @@
     --foreground: #ededed;
     
     /* Card Tokens - Dark Mode - Matte Glass Effect */
-    --card-bg: rgba(24, 24, 27, 0.6);
-    --card-bg-hover: rgba(24, 24, 27, 0.7);
+    --card-bg: rgba(24, 24, 27, 0.75);
+    --card-bg-hover: rgba(24, 24, 27, 0.85);
     --card-border: rgba(255, 255, 255, 0.15);
     --card-text: #ededed;
     --card-text-secondary: #a1a1aa;
@@ -166,8 +166,8 @@ body::before {
 /* Card Base Styles - Matte Glass Effect */
 .card {
   background: var(--card-bg) !important;
-  backdrop-filter: blur(40px) saturate(120%) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(120%) !important;
+  backdrop-filter: blur(40px) saturate(100%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(100%) !important;
   border: none !important;
   box-shadow: none !important;
   color: var(--card-text) !important;
@@ -214,8 +214,8 @@ body::before {
 
 .card:hover {
   background: var(--card-bg-hover) !important;
-  backdrop-filter: blur(50px) saturate(130%) !important;
-  -webkit-backdrop-filter: blur(50px) saturate(130%) !important;
+  backdrop-filter: blur(50px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(50px) saturate(110%) !important;
   transform: scale(1.02);
 }
 
@@ -275,8 +275,8 @@ body::before {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(40px) saturate(120%) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(120%) !important;
+  backdrop-filter: blur(40px) saturate(100%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(100%) !important;
   isolation: isolate;
 }
 
@@ -351,8 +351,8 @@ body::before {
 .card-warning:hover,
 .card-purple:hover,
 .card-indigo:hover {
-  backdrop-filter: blur(50px) saturate(130%) !important;
-  -webkit-backdrop-filter: blur(50px) saturate(130%) !important;
+  backdrop-filter: blur(50px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(50px) saturate(110%) !important;
   transform: scale(1.02);
 }
 
