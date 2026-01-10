@@ -219,17 +219,11 @@ body::after {
 
 /* Card Base Styles - Glass Morphism Effect
  * 
- * Stacking Context Architecture (FIXED):
- * - PageLayout::before/after: Background layers (z-index: 0, position: fixed) - same context as cards
- * - Cards: Can blur PageLayout::before/after because they're in the same stacking context ✅
- * - Header/Footer: Fixed positioning with z-50, can blur PageLayout::before/after ✅
- * 
- * backdrop-filter now works because:
- * - Background layers and cards are both in PageLayout's stacking context
- * - No cross-context blur required - same as header behavior
+ * ONLY CARD CSS - Background unchanged (body::before/after)
+ * backdrop-filter should blur body::before/after if stacking context allows
  */
 .card {
-  background: rgba(24, 24, 27, 0.2) !important; /* More transparent to show blur */
+  background: rgba(24, 24, 27, 0.3) !important;
   backdrop-filter: blur(60px) saturate(200%) !important;
   -webkit-backdrop-filter: blur(60px) saturate(200%) !important;
   border: none !important;
@@ -241,7 +235,6 @@ body::after {
   position: relative;
   overflow: visible;
   will-change: backdrop-filter;
-  z-index: 1; /* Above background layers */
 }
 
 @media (prefers-color-scheme: light) {
