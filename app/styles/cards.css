@@ -6,9 +6,11 @@
 
 @layer components {
   /* Card Base Styles - Glass Morphism Effect */
-  /* Transparent blur with same colors as header - using direct CSS to match header */
+  /* Transparent blur - background layers are now in PageLayout for same stacking context */
   .card {
     background: rgba(24, 24, 27, 0.08);
+    backdrop-filter: blur(40px) saturate(200%);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
     border: none;
     box-shadow: none;
     color: var(--card-text);
@@ -94,12 +96,14 @@
     opacity: 0.9;
   }
 
-  /* Colored Card Variants - Transparent only */
+  /* Colored Card Variants - Glass Morphism Effect */
   .card-info,
   .card-success,
   .card-warning,
   .card-purple,
   .card-indigo {
+    backdrop-filter: blur(40px) saturate(200%);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
     border: none;
     box-shadow: none;
     border-radius: 1rem;
