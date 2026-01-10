@@ -212,19 +212,6 @@ body::before {
   border-radius: 1rem;
 }
 
-.card:hover {
-  background: var(--card-bg-hover) !important;
-  backdrop-filter: blur(50px) saturate(110%) !important;
-  -webkit-backdrop-filter: blur(50px) saturate(110%) !important;
-}
-
-.card:hover::before {
-  opacity: 0.8;
-}
-
-.card:hover::after {
-  opacity: 0.5;
-}
 
 @media (prefers-color-scheme: dark) {
   .card::before {
@@ -345,30 +332,6 @@ body::before {
   border-radius: 1rem;
 }
 
-.card-info:hover,
-.card-success:hover,
-.card-warning:hover,
-.card-purple:hover,
-.card-indigo:hover {
-  backdrop-filter: blur(50px) saturate(110%) !important;
-  -webkit-backdrop-filter: blur(50px) saturate(110%) !important;
-}
-
-.card-info:hover::before,
-.card-success:hover::before,
-.card-warning:hover::before,
-.card-purple:hover::before,
-.card-indigo:hover::before {
-  opacity: 0.7;
-}
-
-.card-info:hover::after,
-.card-success:hover::after,
-.card-warning:hover::after,
-.card-purple:hover::after,
-.card-indigo:hover::after {
-  opacity: 0.4;
-}
 
 /* Typography Utilities */
 .text-primary {
@@ -481,37 +444,31 @@ pre code {
   }
 }
 
-/* Links - Clean Clickable Elements */
 a {
   color: inherit;
   text-decoration: none !important;
-  transition: all 0.2s ease;
-  position: relative;
+  transition: opacity 0.2s ease;
 }
 
 a:hover {
   text-decoration: none !important;
+  opacity: 0.7;
+}
+
+button {
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+button:hover {
   opacity: 0.8;
 }
 
-/* Clickable Card Links */
-a.card {
-  display: block;
-  cursor: pointer;
-}
-
-a.card:hover {
-  opacity: 1;
-  background: var(--card-bg-hover) !important;
-}
-
-/* Navigation Links - Subtle Hover */
-nav a {
-  transition: opacity 0.2s ease;
-}
-
-nav a:hover {
-  opacity: 0.7;
+button[class*="bg-"]:hover {
+  opacity: 0.9;
+  filter: brightness(1.1);
 }
 
 /* Lists */
