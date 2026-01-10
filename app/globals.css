@@ -83,29 +83,29 @@ body {
 
 /* Card Base Styles */
 .card {
-  background: var(--card-bg);
+  background: var(--card-bg) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: none;
-  box-shadow: none;
-  color: var(--card-text);
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--card-text) !important;
   border-radius: 0.5rem;
   padding: 1.5rem;
   transition: background 0.2s ease;
 }
 
 .card:hover {
-  background: var(--card-bg-hover);
+  background: var(--card-bg-hover) !important;
 }
 
 /* Outline Card Variant */
 .card-outline {
-  background: transparent;
+  background: transparent !important;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border: 1px solid var(--card-border);
-  box-shadow: none;
-  color: var(--card-text);
+  border: 1px solid var(--card-border) !important;
+  box-shadow: none !important;
+  color: var(--card-text) !important;
   border-radius: 0.5rem;
   padding: 1.5rem;
   transition: border-color 0.2s ease;
@@ -118,65 +118,65 @@ body {
 
 /* Info Card Variants */
 .card-info {
-  background: var(--info-bg);
+  background: var(--info-bg) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--info-border);
-  box-shadow: none;
-  color: var(--info-text);
+  border: 1px solid var(--info-border) !important;
+  box-shadow: none !important;
+  color: var(--info-text) !important;
   border-radius: 0.5rem;
   padding: 1rem;
 }
 
 .card-success {
-  background: var(--success-bg);
+  background: var(--success-bg) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--success-border);
-  box-shadow: none;
-  color: var(--success-text);
+  border: 1px solid var(--success-border) !important;
+  box-shadow: none !important;
+  color: var(--success-text) !important;
   border-radius: 0.5rem;
   padding: 1rem;
 }
 
 .card-warning {
-  background: var(--warning-bg);
+  background: var(--warning-bg) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--warning-border);
-  box-shadow: none;
-  color: var(--warning-text);
+  border: 1px solid var(--warning-border) !important;
+  box-shadow: none !important;
+  color: var(--warning-text) !important;
   border-radius: 0.5rem;
   padding: 1rem;
 }
 
 .card-purple {
-  background: var(--purple-bg);
+  background: var(--purple-bg) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--purple-border);
-  box-shadow: none;
-  color: var(--purple-text);
+  border: 1px solid var(--purple-border) !important;
+  box-shadow: none !important;
+  color: var(--purple-text) !important;
   border-radius: 0.5rem;
   padding: 1rem;
 }
 
 .card-indigo {
-  background: var(--indigo-bg);
+  background: var(--indigo-bg) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--indigo-border);
-  box-shadow: none;
-  color: var(--indigo-text);
+  border: 1px solid var(--indigo-border) !important;
+  box-shadow: none !important;
+  color: var(--indigo-text) !important;
   border-radius: 0.5rem;
   padding: 1rem;
 }
 
 /* Text Utilities */
 .text-primary {
-  color: var(--card-text);
+  color: var(--card-text) !important;
 }
 
 .text-secondary {
-  color: var(--card-text-secondary);
+  color: var(--card-text-secondary) !important;
 }
