@@ -166,8 +166,8 @@ body::before {
 /* Card Base Styles - Liquid Glass Apple Effect */
 .card {
   background: var(--card-bg) !important;
-  backdrop-filter: blur(40px) saturate(200%);
-  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  backdrop-filter: blur(40px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(200%) !important;
   border: none !important;
   box-shadow: none !important;
   color: var(--card-text) !important;
@@ -176,6 +176,7 @@ body::before {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 /* Liquid glass highlight effect */
@@ -213,8 +214,8 @@ body::before {
 
 .card:hover {
   background: var(--card-bg-hover) !important;
-  backdrop-filter: blur(50px) saturate(220%);
-  -webkit-backdrop-filter: blur(50px) saturate(220%);
+  backdrop-filter: blur(50px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(50px) saturate(220%) !important;
   transform: scale(1.02);
 }
 
@@ -274,8 +275,9 @@ body::before {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(40px) saturate(200%);
-  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  backdrop-filter: blur(40px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(200%) !important;
+  isolation: isolate;
 }
 
 .card-info {
@@ -349,8 +351,8 @@ body::before {
 .card-warning:hover,
 .card-purple:hover,
 .card-indigo:hover {
-  backdrop-filter: blur(50px) saturate(220%);
-  -webkit-backdrop-filter: blur(50px) saturate(220%);
+  backdrop-filter: blur(50px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(50px) saturate(220%) !important;
   transform: scale(1.02);
 }
 

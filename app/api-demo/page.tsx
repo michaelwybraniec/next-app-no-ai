@@ -33,11 +33,31 @@
  */
 
 async function getData() {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
-  const res = await fetch(`${baseUrl}/api/hello`, {
-    cache: 'no-store' // Always fetch fresh data (no caching)
-  });
-  return res.json();
+  try {
+    // Use relative URL for server-side fetch in Next.js
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+    const res = await fetch(`${baseUrl}/api/hello`, {
+      cache: 'no-store', // Always fetch fresh data (no caching)
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    
+    if (!res.ok) {
+      throw new Error(`API responded with status: ${res.status}`);
+    }
+    
+    const data = await res.json();
+    return data;
+  } catch (error) {
+    // Return a fallback object if fetch fails
+    console.error('Error fetching API data:', error);
+    return {
+      message: 'Error loading API data',
+      timestamp: new Date().toISOString(),
+      error: error instanceof Error ? error.message : 'Unknown error'
+    };
+  }
 }
 
 export default async function ApiDemoPage() {
