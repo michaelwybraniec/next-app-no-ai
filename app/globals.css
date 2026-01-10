@@ -9,7 +9,7 @@
 
 :root {
   /* Color System - Dark Mode (Default) */
-  --background: #0a0a0a;
+  --background: #030303;
   --foreground: #ededed;
   
   --card-bg: rgba(24, 24, 27, 0.5);
@@ -86,9 +86,9 @@
 }
 
 @media (prefers-color-scheme: light) {
-  :root {
-    --background: #ffffff;
-    --foreground: #171717;
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
     --card-bg: rgba(255, 255, 255, 0.5);
     --card-bg-hover: rgba(255, 255, 255, 0.6);
     --card-border: rgba(0, 0, 0, 0.15);
