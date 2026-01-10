@@ -1,0 +1,219 @@
+/* ============================================================================
+ * Card Component Styles
+ * ============================================================================
+ * All card-related CSS classes and variants
+ */
+
+@layer components {
+  /* Card Base Styles - Glass Morphism Effect */
+  /* Transparent blur with same colors as header - using direct CSS to match header */
+  .card {
+    background: rgba(24, 24, 27, 0.08);
+    backdrop-filter: blur(40px) saturate(200%);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    border: none;
+    box-shadow: none;
+    color: var(--card-text);
+    border-radius: 1rem;
+    padding: var(--card-padding);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: visible;
+    will-change: backdrop-filter;
+    z-index: 1;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+
+  /* Glass highlight effect - subtle top edge and gradient overlay */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(255, 255, 255, 0.3) 20%, 
+      rgba(255, 255, 255, 0.4) 50%, 
+      rgba(255, 255, 255, 0.3) 80%, 
+      transparent 100%);
+    pointer-events: none;
+    opacity: 0.5;
+    z-index: 1;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.02) 0%, 
+      transparent 50%);
+    pointer-events: none;
+    opacity: 0.1;
+    border-radius: 1rem;
+    z-index: -1;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .card::before {
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.6) 20%, 
+        rgba(255, 255, 255, 0.8) 50%, 
+        rgba(255, 255, 255, 0.6) 80%, 
+        transparent 100%);
+    }
+    
+    .card::after {
+      background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.02) 0%, 
+        transparent 50%);
+      opacity: 0.1;
+    }
+  }
+
+  /* Outline Card Variant */
+  .card-outline {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid var(--card-border);
+    box-shadow: none;
+    color: var(--card-text);
+    border-radius: var(--space-2);
+    padding: var(--card-padding);
+    transition: border-color 0.2s ease;
+  }
+
+  .card-outline:hover {
+    border-color: var(--card-border);
+    opacity: 0.9;
+  }
+
+  /* Colored Card Variants - Glass Morphism Effect */
+  .card-info,
+  .card-success,
+  .card-warning,
+  .card-purple,
+  .card-indigo {
+    backdrop-filter: blur(40px) saturate(200%);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    border: none;
+    box-shadow: none;
+    border-radius: 1rem;
+    padding: var(--card-padding-sm);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: visible;
+    will-change: backdrop-filter;
+  }
+
+  .card-info {
+    background: rgba(59, 130, 246, 0.08);
+    color: var(--info-text);
+  }
+
+  .card-success {
+    background: rgba(34, 197, 94, 0.08);
+    color: var(--success-text);
+  }
+
+  .card-warning {
+    background: rgba(234, 179, 8, 0.08);
+    color: var(--warning-text);
+  }
+
+  .card-purple {
+    background: rgba(168, 85, 247, 0.08);
+    color: var(--purple-text);
+  }
+
+  .card-indigo {
+    background: rgba(99, 102, 241, 0.08);
+    color: var(--indigo-text);
+  }
+
+  @media (prefers-color-scheme: light) {
+    .card-info {
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .card-success {
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .card-warning {
+      background: rgba(234, 179, 8, 0.1);
+    }
+
+    .card-purple {
+      background: rgba(168, 85, 247, 0.1);
+    }
+
+    .card-indigo {
+      background: rgba(99, 102, 241, 0.1);
+    }
+  }
+
+  /* Liquid glass highlight for colored cards */
+  .card-info::before,
+  .card-success::before,
+  .card-warning::before,
+  .card-purple::before,
+  .card-indigo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(255, 255, 255, 0.5) 20%, 
+      rgba(255, 255, 255, 0.7) 50%, 
+      rgba(255, 255, 255, 0.5) 80%, 
+      transparent 100%);
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  .card-info::after,
+  .card-success::after,
+  .card-warning::after,
+  .card-purple::after,
+  .card-indigo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.02) 0%, 
+      transparent 50%);
+    pointer-events: none;
+    opacity: 0.1;
+    border-radius: 1rem;
+    z-index: -1;
+  }
+
+  /* Typography Utilities */
+  .text-primary {
+    color: var(--card-text);
+  }
+
+  .text-secondary {
+    color: var(--card-text-secondary);
+  }
+}
+
