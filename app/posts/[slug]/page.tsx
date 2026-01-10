@@ -1,5 +1,5 @@
 /**
- * Dynamic Post Page - Route Parameter Extraction
+ * Post Page
  * 
  * This page demonstrates dynamic route parameters in Next.js.
  * 

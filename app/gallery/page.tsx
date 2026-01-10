@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 /**
- * Gallery Page - Image Optimization Demo
+ * Gallery Page
  * 
  * This page demonstrates Next.js automatic image optimization using next/image.
  * 

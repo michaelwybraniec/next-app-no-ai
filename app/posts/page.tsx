@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 /**
- * Posts List Page - Dynamic Routing Introduction
+ * Posts Page
  * 
  * This page demonstrates the entry point for dynamic routing.
  * 

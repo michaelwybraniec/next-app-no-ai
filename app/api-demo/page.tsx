@@ -1,5 +1,5 @@
 /**
- * API Demo Page - Serverless Functions
+ * API Demo Page
  * 
  * This page demonstrates Next.js API Routes (serverless functions).
  * 

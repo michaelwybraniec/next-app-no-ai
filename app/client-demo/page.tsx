@@ -1,7 +1,7 @@
 import InteractiveCounter from '@/components/InteractiveCounter';
 
 /**
- * Client Component Demo Page
+ * Client Demo Page
  * 
  * This page demonstrates when and why you need 'use client' in Next.js.
  * 
