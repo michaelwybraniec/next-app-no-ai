@@ -397,26 +397,26 @@ body::after {
   }
 
   /* Card Base Styles - Glass Morphism Effect */
-.card {
-    background: rgba(24, 24, 27, 0.3);
+  .card {
+    background: rgba(24, 24, 27, 0.15);
     backdrop-filter: blur(60px) saturate(200%);
     -webkit-backdrop-filter: blur(60px) saturate(200%);
     border: none;
     box-shadow: none;
     color: var(--card-text);
-  border-radius: 1rem;
-  padding: 1.5rem;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: visible;
-  will-change: backdrop-filter;
-}
-
-@media (prefers-color-scheme: light) {
-  .card {
-      background: rgba(255, 255, 255, 0.3);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: visible;
+    will-change: backdrop-filter;
   }
-}
+
+  @media (prefers-color-scheme: light) {
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+    }
+  }
 
 /* Glass highlight effect - subtle top edge and gradient overlay */
 .card::before {
