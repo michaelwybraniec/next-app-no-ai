@@ -397,9 +397,10 @@ body::after {
   }
 
   /* Card Base Styles - Glass Morphism Effect */
-  /* Match header: backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)] */
+  /* Transparent blur with same colors as header */
   .card {
-    @apply backdrop-blur-[40px] backdrop-saturate-[200%] bg-[rgba(24,24,27,0.3)];
+    @apply backdrop-blur-[40px] backdrop-saturate-[200%];
+    background: rgba(24, 24, 27, 0.15);
     border: none;
     box-shadow: none;
     color: var(--card-text);
@@ -413,7 +414,7 @@ body::after {
 
   @media (prefers-color-scheme: light) {
     .card {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.1);
     }
   }
 
