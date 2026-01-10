@@ -274,9 +274,10 @@ body::before {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(40px) saturate(100%) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(100%) !important;
-  isolation: isolate;
+  backdrop-filter: blur(60px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(60px) saturate(180%) !important;
+  z-index: 1;
+  will-change: backdrop-filter;
 }
 
 .card-info {
