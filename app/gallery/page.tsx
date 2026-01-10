@@ -55,41 +55,41 @@ export default function GalleryPage() {
       </div>
 
       <div className="space-y-6 mb-8">
-        <div className="space-y-2">
+        <div className="card-outline p-4">
+          <p className="text-sm mb-2" style={{ color: 'var(--card-text-secondary)' }}>
+            <strong>Priority Image (Above the fold):</strong> Loads immediately on page load
+          </p>
           <Image
             src="/next.svg"
-            alt="Next.js Logo"
+            alt="Next.js Logo - Priority"
             width={400}
             height={200}
             priority
             className="invert"
           />
-          <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
-            Priority image (loads immediately - above the fold)
-          </p>
         </div>
         
-        <div className="card-outline p-8 text-center" style={{ minHeight: '60vh' }}>
+        <div className="card-outline p-8 text-center" style={{ minHeight: '80vh' }}>
           <p className="text-lg mb-4" style={{ color: 'var(--card-text-secondary)' }}>
-            Scroll down to see the lazy-loaded image below...
+            ⬇️ Scroll down to see the lazy-loaded image below ⬇️
           </p>
           <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
-            This spacer ensures the next image is below the viewport
+            This spacer ensures the next image is below the viewport.<br/>
+            Open DevTools Network tab and watch for the image request when you scroll.
           </p>
         </div>
         
-        <div className="space-y-2">
+        <div className="card-outline p-4">
+          <p className="text-sm mb-2" style={{ color: 'var(--card-text-secondary)' }}>
+            <strong>Lazy-loaded Image (Below the fold):</strong> Only loads when scrolled into view
+          </p>
           <Image
             src="/vercel.svg"
-            alt="Vercel Logo"
+            alt="Vercel Logo - Lazy Loaded"
             width={400}
             height={200}
             className="invert"
-            loading="lazy"
           />
-          <p className="text-sm" style={{ color: 'var(--card-text-secondary)' }}>
-            Lazy-loaded image (loads when scrolled into view) - Open Network tab and scroll to see it load
-          </p>
         </div>
       </div>
 
