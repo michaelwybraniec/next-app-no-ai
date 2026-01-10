@@ -226,36 +226,38 @@ body::after {
     background-position: 0 0, 0 7.5px, 7.5px -7.5px, -7.5px 0px;
     opacity: 0.5;
   }
-}
-
-/* Card Base Styles - Glass Morphism Effect
- * 
- * ONLY CARD CSS - Background unchanged (body::before/after)
- * backdrop-filter should blur body::before/after if stacking context allows
- */
-.card {
-  background: rgba(24, 24, 27, 0.3) !important;
-  backdrop-filter: blur(60px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(60px) saturate(200%) !important;
-  border: none !important;
-  box-shadow: none !important;
-  color: var(--card-text) !important;
-  border-radius: 1rem;
-  padding: 1.5rem;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: visible;
-  will-change: backdrop-filter;
-}
-
-@media (prefers-color-scheme: light) {
-  .card {
-    background: rgba(255, 255, 255, 0.3) !important;
   }
-}
 
-/* Glass highlight effect - subtle top edge and gradient overlay */
-.card::before {
+  /* Card Base Styles - Glass Morphism Effect
+   * 
+   * ONLY CARD CSS - Background unchanged (body::before/after)
+   * backdrop-filter should blur body::before/after if stacking context allows
+   * 
+   * Inside @layer components for proper specificity without !important
+   */
+  .card {
+    background: rgba(24, 24, 27, 0.3);
+    backdrop-filter: blur(60px) saturate(200%);
+    -webkit-backdrop-filter: blur(60px) saturate(200%);
+    border: none;
+    box-shadow: none;
+    color: var(--card-text);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: visible;
+    will-change: backdrop-filter;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .card {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  /* Glass highlight effect - subtle top edge and gradient overlay */
+  .card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -390,10 +392,9 @@ body::after {
       background: rgba(99, 102, 241, 0.1);
     }
   }
-}
 
-/* Liquid glass highlight for colored cards */
-.card-info::before,
+  /* Liquid glass highlight for colored cards */
+  .card-info::before,
 .card-success::before,
 .card-warning::before,
 .card-purple::before,
