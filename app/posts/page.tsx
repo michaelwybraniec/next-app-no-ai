@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import PostCard from '@/components/PostCard';
 
 /**
@@ -28,17 +29,34 @@ import PostCard from '@/components/PostCard';
  *    - Must await params before using
  */
 
+export const metadata: Metadata = {
+  title: "Dynamic Routing",
+  description: "Learn about Next.js file-based routing with dynamic segments. See how to create dynamic routes using [slug] patterns and extract URL parameters in your pages.",
+  keywords: ["Next.js", "Dynamic Routing", "File-based Routing", "Dynamic Segments", "URL Parameters", "Next.js Routing"],
+  openGraph: {
+    title: "Dynamic Routing | Zendecoder",
+    description: "Learn about Next.js file-based routing with dynamic segments and URL parameter extraction.",
+    url: "https://zendecoder.com/posts",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Dynamic Routing | Zendecoder",
+    description: "Learn about Next.js file-based routing with dynamic segments.",
+  },
+};
+
 export default function PostsPage() {
   const posts = ['hello-world', 'nextjs-demo', 'react-19'];
   
   return (
-    <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="mb-3">Dynamic Routing</h1>
-      <p className="text-secondary mb-6">Next.js file-based routing with dynamic segments.</p>
+    <div className="page-container">
+      <h1>Dynamic Routing</h1>
+      <p className="text-secondary">Next.js file-based routing with dynamic segments. This page includes SEO metadata for better discoverability.</p>
 
       <div className="space-y-4">
         <section>
-          <h2 className="text-xl font-semibold text-primary mb-2.5">Available Posts</h2>
+          <h2 className="text-xl font-semibold text-primary">Available Posts</h2>
           <ul className="flex flex-col md:flex-row gap-4">
             {posts.map((slug) => (
               <li key={slug} className="flex-1">
@@ -49,16 +67,16 @@ export default function PostsPage() {
         </section>
 
         <section className="card">
-          <h2 className="text-xl font-semibold text-primary mb-2.5">How It Works</h2>
+          <h2 className="text-xl font-semibold text-primary">How It Works</h2>
           <div className="space-y-3">
             <div>
-              <h3 className="font-semibold text-primary mb-1.5 text-sm">File Structure</h3>
+              <h3 className="font-semibold text-primary text-sm">File Structure</h3>
               <div className="card-outline p-3 text-sm font-mono">
                 app/posts/[slug]/page.tsx → /posts/:slug
               </div>
             </div>
             <div>
-              <h3 className="font-semibold text-primary mb-1.5 text-sm">Parameter Extraction</h3>
+              <h3 className="font-semibold text-primary text-sm">Parameter Extraction</h3>
               <div className="card-outline p-3">
                 <pre className="text-sm text-primary overflow-x-auto">
 {`export default async function PostPage({ 

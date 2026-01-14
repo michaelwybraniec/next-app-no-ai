@@ -24,6 +24,11 @@ export const metadata: Metadata = {
   description: "Zendecoder - Decoding Technology Architecture and Dependencies. Modern web development with Next.js and React.",
   keywords: ["Next.js", "React", "Web Development"],
   authors: [{ name: "Michael" }],
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 5,
+  },
   openGraph: {
     title: "Zendecoder",
     description: "Decoding Technology Architecture and Dependencies",
@@ -47,6 +52,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
+        suppressHydrationWarning
       >
         <PageLayout>{children}</PageLayout>
       </body>

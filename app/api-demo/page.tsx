@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+import Link from 'next/link';
+import { headers } from 'next/headers';
+
 /**
  * API Page
  * 
@@ -32,10 +36,40 @@
  *    - revalidate: 60 - revalidate every 60 seconds (ISR)
  */
 
+export const metadata: Metadata = {
+  title: "API Routes",
+  description: "Learn about Next.js API Routes (serverless functions). See how to create and use API endpoints in Next.js with zero configuration, automatic deployment, and full TypeScript support.",
+  keywords: ["Next.js", "API Routes", "Serverless Functions", "API Endpoints", "Next.js API", "Backend", "REST API"],
+  openGraph: {
+    title: "API Routes | Zendecoder",
+    description: "Learn about Next.js API Routes (serverless functions) with zero configuration and automatic deployment.",
+    url: "https://zendecoder.com/api-demo",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "API Routes | Zendecoder",
+    description: "Learn about Next.js API Routes (serverless functions) with zero configuration.",
+  },
+};
+
+async function getBaseUrl() {
+  const h = await headers();
+  const host = h.get('x-forwarded-host') ?? h.get('host');
+  const proto = h.get('x-forwarded-proto') ?? 'http';
+
+  if (host) return `${proto}://${host}`;
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return 'http://localhost:3000';
+}
+
 async function getData() {
   try {
-    // Use relative URL for internal API routes in Server Components
-    const res = await fetch('/api/hello', {
+    // In Server Components, fetch() requires an absolute URL (Node fetch can't parse "/api/hello").
+    const baseUrl = await getBaseUrl();
+    const endpointUrl = new URL('/api/hello', baseUrl).toString();
+
+    const res = await fetch(endpointUrl, {
       cache: 'no-store',
       headers: {
         'Content-Type': 'application/json',
@@ -47,7 +81,7 @@ async function getData() {
     }
     
     const data = await res.json();
-    return data;
+    return { endpointUrl, data };
   } catch (error) {
     console.error('Error fetching API data:', error);
     return {
@@ -63,14 +97,14 @@ export default async function ApiPage() {
   const data = await getData();
   
   return (
-    <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="mb-3">API Routes</h1>
-      <p className="text-secondary mb-6">
+    <div className="page-container">
+      <h1>API Routes</h1>
+      <p className="text-secondary">
         This page demonstrates Next.js API Routes (serverless functions) and how to use them in Server Components.
       </p>
       
-      <div className="card-purple mb-6">
-        <p className="text-sm mb-2">
+      <div className="card-purple">
+        <p className="text-sm">
           <strong>What&apos;s happening:</strong> This Server Component fetches data from{' '}
           <code className="px-1 rounded opacity-80">/api/hello</code>{' '}
           which is a serverless function.
@@ -80,12 +114,19 @@ export default async function ApiPage() {
           <li>No CORS issues (same origin)</li>
           <li>Can access environment variables, databases, etc.</li>
           <li>Automatically deployed as serverless function</li>
+          <li>This page includes SEO metadata - check the page source for Open Graph and Twitter card tags!</li>
         </ul>
+        <p className="text-sm mt-3">
+          <strong>Try the endpoint directly:</strong>{' '}
+          <Link className="underline" href="/api/hello">
+            /api/hello
+          </Link>
+        </p>
       </div>
 
       <div className="space-y-4">
         <section className="card">
-          <h2 className="text-xl font-semibold text-primary mb-2.5">API Response</h2>
+          <h2 className="text-xl font-semibold text-primary">API Response</h2>
           <div className="card-outline p-4">
             <pre className="text-sm text-primary overflow-x-auto">
               {JSON.stringify(data, null, 2)}
@@ -94,10 +135,10 @@ export default async function ApiPage() {
         </section>
 
         <section className="card">
-          <h2 className="text-xl font-semibold text-primary mb-2.5">How API Routes Work</h2>
+          <h2 className="text-xl font-semibold text-primary">How API Routes Work</h2>
           <div className="space-y-3">
             <div>
-              <h3 className="font-semibold text-primary mb-1.5 text-sm">1. Create API Route File</h3>
+              <h3 className="font-semibold text-primary text-sm">1. Create API Route File</h3>
               <div className="card-outline p-3 text-sm">
                 <code className="text-primary">
                   app/api/hello/route.ts
@@ -105,7 +146,7 @@ export default async function ApiPage() {
               </div>
             </div>
             <div>
-              <h3 className="font-semibold text-primary mb-1.5 text-sm">2. Export HTTP Method Handler</h3>
+              <h3 className="font-semibold text-primary text-sm">2. Export HTTP Method Handler</h3>
               <div className="card-outline p-3">
                 <pre className="text-sm text-primary overflow-x-auto">
 {`import { NextResponse } from 'next/server';
@@ -119,11 +160,21 @@ export async function GET() {
               </div>
             </div>
             <div>
-              <h3 className="font-semibold text-primary mb-1.5 text-sm">3. Use in Server Components</h3>
+              <h3 className="font-semibold text-primary text-sm">3. Use in Server Components</h3>
               <div className="card-outline p-3">
                 <pre className="text-sm text-primary overflow-x-auto">
-{`async function getData() {
-  const res = await fetch('/api/hello');
+{`import { headers } from 'next/headers';
+
+async function getBaseUrl() {
+  const h = await headers();
+  const host = h.get('x-forwarded-host') ?? h.get('host');
+  const proto = h.get('x-forwarded-proto') ?? 'http';
+  return host ? \`\${proto}://\${host}\` : 'http://localhost:3000';
+}
+
+async function getData() {
+  const baseUrl = await getBaseUrl();
+  const res = await fetch(new URL('/api/hello', baseUrl), { cache: 'no-store' });
   return res.json();
 }
 
@@ -138,7 +189,7 @@ export default async function Page() {
         </section>
 
         <section className="card-warning">
-          <h2 className="text-xl font-semibold mb-2.5">Benefits of API Routes</h2>
+          <h2 className="text-xl font-semibold">Benefits of API Routes</h2>
           <ul className="space-y-1.5 text-sm">
             <li className="flex items-start gap-2">
               <span style={{ color: 'var(--warning-text)' }}>✓</span>

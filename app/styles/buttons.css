@@ -1,0 +1,57 @@
+/* ============================================================================
+ * Button Component Styles
+ * ============================================================================
+ * Industry-standard button styles with WCAG-compliant touch targets
+ */
+
+@layer components {
+  /* Base button - WCAG compliant (min 44x44px touch target) */
+  .btn {
+    padding: var(--button-padding-y) var(--button-padding-x);
+    min-height: 44px; /* WCAG 2.5.5: Touch target size minimum */
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--space-2);
+    background: var(--button-bg);
+    color: var(--button-text);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: none;
+    font-size: var(--text-base);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-normal);
+  }
+
+  .btn:hover {
+    filter: brightness(1.15) saturate(1.1);
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 2px;
+  }
+
+  /* Button size variants */
+  .btn-sm {
+    padding: var(--space-1-5) var(--space-3);
+    min-height: 36px;
+    min-width: 36px;
+    font-size: var(--text-sm);
+  }
+
+  .btn-lg {
+    padding: var(--space-3) var(--space-6);
+    min-height: 48px;
+    min-width: 48px;
+    font-size: var(--text-lg);
+  }
+}
+
+

@@ -47,7 +47,7 @@ export default function LazyImageDemo({
   }, []);
 
   return (
-    <div ref={imgRef} className="card-outline p-4">
+    <div ref={imgRef} className="card p-4">
       <div className="flex items-center gap-2 mb-2">
         <h3 className="text-sm font-semibold text-primary">{label}</h3>
         <span className={`text-xs px-2 py-0.5 rounded ${

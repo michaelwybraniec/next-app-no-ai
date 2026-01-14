@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 /**
  * React vs Next.js - Data Fetching Comparison
  * 
@@ -11,37 +13,55 @@
  * - Better performance and SEO
  */
 
+export const metadata: Metadata = {
+  title: "React vs Next.js",
+  description: "Compare React client-side data fetching vs Next.js server-side data fetching. Learn about automatic optimization, built-in caching, and performance benefits of Next.js Server Components.",
+  keywords: ["React", "Next.js", "Data Fetching", "Server Components", "Client Components", "useState", "useEffect", "Performance", "SEO"],
+  openGraph: {
+    title: "React vs Next.js | Zendecoder",
+    description: "Compare React client-side vs Next.js server-side data fetching. Learn about automatic optimization and built-in caching.",
+    url: "https://zendecoder.com/react-vs-next",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "React vs Next.js | Zendecoder",
+    description: "Compare React client-side vs Next.js server-side data fetching approaches.",
+  },
+};
+
 export default function ReactVsNextPage() {
   return (
-    <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="mb-3">React vs Next.js</h1>
-      <p className="text-secondary mb-6">
+    <div className="page-container">
+      <h1>React vs Next.js</h1>
+      <p className="text-secondary">
         Understanding the differences between client-side and server-side data fetching approaches.
       </p>
 
-      <div className="card-info mb-6">
-        <p className="text-sm mb-2">
-          <strong>What's happening:</strong> This page compares two approaches to fetching data:
+      <div className="card-info">
+        <p className="text-sm">
+          <strong>What&apos;s happening:</strong> This page compares two approaches to fetching data:
           traditional React client-side fetching vs Next.js server-side fetching.
         </p>
         <ul className="text-sm space-y-1 list-disc list-inside">
           <li>React uses useState, useEffect, and client-side JavaScript</li>
           <li>Next.js uses async/await directly in server components</li>
           <li>Next.js automatically optimizes and caches API calls</li>
+          <li>This page includes comprehensive SEO metadata - view page source to see Open Graph and Twitter card tags!</li>
         </ul>
       </div>
 
       <div className="space-y-8">
         {/* React Approach */}
         <section className="card">
-          <h2 className="text-xl font-semibold text-primary mb-4">React: Client-Side</h2>
+          <h2 className="text-xl font-semibold text-primary">React: Client-Side</h2>
           
-          <div className="mb-4">
-            <p className="text-secondary mb-3">
+          <div>
+            <p className="text-secondary">
               In a traditional React component, you would need to use hooks like <code>useState</code> and <code>useEffect</code> to fetch data on the client side.
             </p>
             
-            <div className="bg-[rgba(0,0,0,0.3)] rounded-lg p-4 mb-4 overflow-x-auto">
+            <div className="bg-[rgba(0,0,0,0.3)] rounded-lg p-4 overflow-x-auto">
               <pre className="text-sm">
 {`import React, { useState, useEffect } from 'react';
 
@@ -99,15 +119,15 @@ export default ExamplePage;`}
 
         {/* Next.js Approach */}
         <section className="card">
-          <h2 className="text-xl font-semibold text-primary mb-4">Next.js: Server-Side</h2>
+          <h2 className="text-xl font-semibold text-primary">Next.js: Server-Side</h2>
           
-          <div className="mb-4">
-            <p className="text-secondary mb-3">
+          <div>
+            <p className="text-secondary">
               In Next.js, you can fetch data directly in server components using <code>async/await</code>. 
               No need for <code>useState</code> or <code>useEffect</code>!
             </p>
             
-            <div className="bg-[rgba(0,0,0,0.3)] rounded-lg p-4 mb-4 overflow-x-auto">
+            <div className="bg-[rgba(0,0,0,0.3)] rounded-lg p-4 overflow-x-auto">
               <pre className="text-sm">
 {`async function fetchData() {
   const res = await fetch('https://api.example.com/data');
@@ -146,22 +166,22 @@ export default async function ExamplePage() {
 
         {/* Key Advantages */}
         <section className="card-success">
-          <h2 className="text-xl font-semibold text-primary mb-4">Next.js Advantages</h2>
+          <h2 className="text-xl font-semibold text-primary">Next.js Advantages</h2>
           
           <div className="space-y-4 text-sm">
             <div>
-              <h3 className="font-semibold mb-2">1. Automatic Optimization</h3>
+              <h3 className="font-semibold">1. Automatic Optimization</h3>
               <p className="text-secondary">
-                Next.js automatically optimizes your code so that it doesn't make unnecessary calls to the API. 
+                Next.js automatically optimizes your code so that it doesn&apos;t make unnecessary calls to the API. 
                 The framework intelligently manages when and how data is fetched, reducing redundant network requests.
               </p>
             </div>
 
             <div>
-              <h3 className="font-semibold mb-2">2. Built-in Caching</h3>
+              <h3 className="font-semibold">2. Built-in Caching</h3>
               <p className="text-secondary">
                 Next.js caches the results of API calls. If someone else comes along and makes the same request, 
-                it won't have to go back to the database or whatever source of truth you are using. This means:
+                it won&apos;t have to go back to the database or whatever source of truth you are using. This means:
               </p>
               <ul className="list-disc list-inside space-y-1 ml-4 mt-2 text-secondary">
                 <li>Faster response times for repeated requests</li>
@@ -172,12 +192,12 @@ export default async function ExamplePage() {
             </div>
 
             <div>
-              <h3 className="font-semibold mb-2">3. Additional Benefits</h3>
+              <h3 className="font-semibold">3. Additional Benefits</h3>
               <ul className="list-disc list-inside space-y-1 ml-4 text-secondary">
                 <li><strong>Smaller JavaScript bundles:</strong> No client-side fetching code needed</li>
                 <li><strong>Better SEO:</strong> Content is in the initial HTML</li>
                 <li><strong>Faster initial load:</strong> Data is ready before the page renders</li>
-                <li><strong>No hydration needed:</strong> Static content doesn't require client-side JavaScript</li>
+                <li><strong>No hydration needed:</strong> Static content doesn&apos;t require client-side JavaScript</li>
                 <li><strong>Simpler code:</strong> No need to manage loading and error states manually</li>
               </ul>
             </div>
@@ -186,7 +206,7 @@ export default async function ExamplePage() {
 
         {/* Comparison Table */}
         <section className="card">
-          <h2 className="text-xl font-semibold text-primary mb-4">Quick Comparison</h2>
+          <h2 className="text-xl font-semibold text-primary">Quick Comparison</h2>
           
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

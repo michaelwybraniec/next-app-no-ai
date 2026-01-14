@@ -17,12 +17,7 @@ export default function NavLink({ href, children, icon }: NavLinkProps) {
   return (
     <Link
       href={href}
-      style={{
-        color: isActive ? 'var(--foreground)' : 'var(--nav-text)',
-        fontWeight: isActive ? '600' : '400',
-        opacity: isActive ? 1 : 0.7
-      }}
-      className="hover:opacity-100 transition-all flex items-center gap-1"
+      className={`nav-link ${isActive ? 'nav-link-active' : ''}`}
       title={typeof children === 'string' && children !== 'Home' ? children : 'Home'}
     >
       {icon}

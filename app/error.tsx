@@ -17,8 +17,8 @@ export default function ErrorPage({
       </p>
       <button
         onClick={reset}
-        className="px-4 py-2 rounded"
-        style={{ background: 'var(--button-bg)', color: 'var(--button-text)' }}
+        className="btn"
+        aria-label="Try again"
       >
         Try again
       </button>

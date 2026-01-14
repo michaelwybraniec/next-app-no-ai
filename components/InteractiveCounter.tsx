@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 /**
  * Interactive Counter Component
@@ -27,21 +27,19 @@ export default function InteractiveCounter() {
   const [count, setCount] = useState(0);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
 
-  useEffect(() => {
-    // This effect runs in the browser only
-    setLastUpdated(new Date().toLocaleTimeString());
-  }, [count]);
-
   const increment = () => {
     setCount((prev) => prev + 1);
+    setLastUpdated(new Date().toLocaleTimeString());
   };
 
   const decrement = () => {
     setCount((prev) => prev - 1);
+    setLastUpdated(new Date().toLocaleTimeString());
   };
 
   const reset = () => {
     setCount(0);
+    setLastUpdated(new Date().toLocaleTimeString());
   };
 
   return (
@@ -51,8 +49,8 @@ export default function InteractiveCounter() {
         <div className="flex items-center gap-4 mb-3">
           <button
             onClick={decrement}
-            className="px-4 py-2 rounded"
-            style={{ background: 'var(--button-bg)', color: 'var(--button-text)' }}
+            className="btn"
+            aria-label="Decrement"
           >
             -
           </button>
@@ -61,16 +59,16 @@ export default function InteractiveCounter() {
           </span>
           <button
             onClick={increment}
-            className="px-4 py-2 rounded"
-            style={{ background: 'var(--button-bg)', color: 'var(--button-text)' }}
+            className="btn"
+            aria-label="Increment"
           >
             +
           </button>
         </div>
         <button
           onClick={reset}
-          className="px-4 py-2 rounded text-sm"
-          style={{ background: 'var(--card-text-secondary)', color: 'var(--foreground)' }}
+          className="btn btn-sm"
+          aria-label="Reset counter"
         >
           Reset
         </button>
@@ -82,11 +80,11 @@ export default function InteractiveCounter() {
       </div>
 
       <div className="card-info">
-        <h4 className="font-semibold mb-1.5 text-sm">Why 'use client' is needed:</h4>
+        <h4 className="font-semibold mb-1.5 text-sm">Why &apos;use client&apos; is needed:</h4>
         <ul className="text-sm space-y-0.5 list-disc list-inside">
           <li>Uses useState for component state management</li>
           <li>Uses onClick event handlers for user interactions</li>
-          <li>Uses useEffect for side effects (updating timestamp)</li>
+          <li>Updates timestamp on user interactions</li>
           <li>Requires browser environment to function</li>
         </ul>
       </div>

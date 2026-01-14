@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import InteractiveCounter from '@/components/InteractiveCounter';
 
 /**
@@ -34,21 +35,38 @@ import InteractiveCounter from '@/components/InteractiveCounter';
  *    - Create small, focused Client Components
  */
 
+export const metadata: Metadata = {
+  title: "Client Components",
+  description: "Learn when and why to use 'use client' in Next.js. Understand the differences between Server Components and Client Components, and see interactive examples with React hooks.",
+  keywords: ["Next.js", "Client Components", "Server Components", "use client", "React Hooks", "Interactive Components", "useState", "useEffect"],
+  openGraph: {
+    title: "Client Components | Zendecoder",
+    description: "Learn when and why to use 'use client' in Next.js. Understand Server vs Client Components with interactive examples.",
+    url: "https://zendecoder.com/client-demo",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Client Components | Zendecoder",
+    description: "Learn when and why to use 'use client' in Next.js. Understand Server vs Client Components.",
+  },
+};
+
 export default function ClientPage() {
   return (
-    <div className="container mx-auto max-w-4xl px-8 py-16">
-      <h1 className="mb-3">Client Components</h1>
-      <p className="text-secondary mb-6">
+    <div className="page-container">
+      <h1>Client Components</h1>
+      <p className="text-secondary">
         When and why to use{' '}
         <code className="px-2 py-1 rounded" style={{ background: 'var(--code-bg)' }}>
-          'use client'
+          &apos;use client&apos;
         </code>{' '}
-        in Next.js App Router.
+        in Next.js App Router. This page includes SEO metadata optimized for search engines and social sharing.
       </p>
 
       <div className="space-y-4">
         <section className="card">
-          <h2 className="text-xl font-semibold text-primary mb-2.5">
+          <h2 className="text-xl font-semibold text-primary">
             Server vs Client Components
           </h2>
           
@@ -198,12 +216,12 @@ export default function ClientPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold mb-3">Interactive Example</h2>
+          <h2 className="text-xl font-semibold">Interactive Example</h2>
           <InteractiveCounter />
         </section>
 
         <section className="card-warning">
-          <h2 className="text-xl font-semibold mb-2.5">Best Practices</h2>
+          <h2 className="text-xl font-semibold">Best Practices</h2>
           <ul className="space-y-2 text-sm">
             <li className="flex items-start gap-2">
               <span style={{ color: 'var(--warning-text)' }}>→</span>
@@ -214,7 +232,7 @@ export default function ClientPage() {
             <li className="flex items-start gap-2">
               <span style={{ color: 'var(--warning-text)' }}>→</span>
               <span>
-                <strong>Use 'use client' only when necessary:</strong> Mark components as Client Components only when they require interactivity, hooks, or browser APIs
+                <strong>Use &apos;use client&apos; only when necessary:</strong> Mark components as Client Components only when they require interactivity, hooks, or browser APIs
               </span>
             </li>
           </ul>

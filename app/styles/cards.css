@@ -7,22 +7,94 @@
 @layer components {
   /* Card Base Styles - Minimalistic Glass Effect */
   .card {
-    background: rgba(24, 24, 27, 0.1);
-    backdrop-filter: blur(40px) saturate(180%);
-    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    /* Match the header glass recipe exactly */
+    background: rgba(24, 24, 27, 0.3);
+    backdrop-filter: blur(40px) saturate(200%);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
     border: none;
     box-shadow: none;
     color: var(--card-text);
     border-radius: 1rem;
     padding: var(--card-padding);
+    margin-bottom: var(--space-6); /* Default bottom margin for cards */
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
-    overflow: visible;
+    /* Clip our fallback blur layer to the card shape */
+    overflow: hidden;
+    isolation: isolate;
+  }
+  
+  /* Remove margin from last card in a container */
+  .card:last-child {
+    margin-bottom: 0;
+  }
+  
+  /* Remove margin from cards in grids for even spacing */
+  .grid .card,
+  .grid [class*="card-"] {
+    margin-bottom: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
   }
 
   @media (prefers-color-scheme: light) {
     .card {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  /*
+   * Fallback blur (reliable): we blur a duplicated background layer inside the card.
+   * Reason: some browser/compositor paths won’t apply backdrop-filter to fixed/overlay
+   * backgrounds for non-fixed elements, which makes cards look “transparent but not blurred”.
+   */
+  .card::before {
+    content: '';
+    position: absolute;
+    /* Bleed out so the blur doesn't darken/clip at the edges */
+    inset: calc(var(--space-12) * -1);
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.25) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.25) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.2) 0%, transparent 70%),
+      linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%);
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      10px 10px,
+      10px 10px,
+      10px 10px,
+      10px 10px;
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0, 0 5px, 5px -5px, -5px 0px;
+    /* Keep fallback subtle so it doesn’t “double blur” when backdrop-filter works */
+    filter: blur(40px) saturate(200%);
+    opacity: 0.35;
+    transform: translateZ(0);
+  }
+
+  @media (prefers-color-scheme: light) {
+    .card::before {
+      background:
+        radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 70%),
+        linear-gradient(45deg, rgba(0, 0, 0, 0.12) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(0, 0, 0, 0.12) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.12) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.12) 75%);
+      filter: blur(40px) saturate(200%);
+      opacity: 0.25;
     }
   }
 
@@ -30,16 +102,15 @@
   /* Outline Card Variant */
   .card-outline {
     background: transparent;
-    border: 1px solid var(--card-border);
+    border: none;
     box-shadow: none;
     color: var(--card-text);
-    border-radius: var(--space-2);
+    border-radius: 1rem;
     padding: var(--card-padding);
     transition: border-color 0.2s ease;
   }
 
   .card-outline:hover {
-    border-color: var(--card-border);
     opacity: 0.9;
   }
 
@@ -49,39 +120,72 @@
   .card-warning,
   .card-purple,
   .card-indigo {
-    backdrop-filter: blur(40px) saturate(180%);
-    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    /* Match the header glass recipe exactly */
+    backdrop-filter: blur(40px) saturate(200%);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
     border: none;
     box-shadow: none;
     border-radius: 1rem;
     padding: var(--card-padding-sm);
+    margin-bottom: var(--space-6); /* Default bottom margin for cards */
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
-    overflow: visible;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  
+  /* Remove margin from last colored card in a container */
+  .card-info:last-child,
+  .card-success:last-child,
+  .card-warning:last-child,
+  .card-purple:last-child,
+  .card-indigo:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Transparent Card - For image sections */
+  .card-transparent {
+    /* Almost transparent background for image visibility */
+    background: rgba(24, 24, 27, 0.05);
+    backdrop-filter: blur(40px) saturate(200%);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    border: none;
+    box-shadow: none;
+    border-radius: 1rem;
+    padding: var(--card-padding);
+    margin-bottom: var(--space-6); /* Default bottom margin for cards */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .card-transparent:last-child {
+    margin-bottom: 0;
   }
 
   .card-info {
-    background: rgba(59, 130, 246, 0.1);
+    background: rgba(59 131 246 / 0.07);
     color: var(--info-text);
   }
 
   .card-success {
-    background: rgba(34, 197, 94, 0.1);
+    background: rgba(34, 197, 94, 0.07);
     color: var(--success-text);
   }
 
   .card-warning {
-    background: rgba(234, 179, 8, 0.1);
+    background: rgba(234, 179, 8, 0.07);
     color: var(--warning-text);
   }
 
   .card-purple {
-    background: rgba(168, 85, 247, 0.1);
+    background: rgba(168, 85, 247, 0.07);
     color: var(--purple-text);
   }
 
   .card-indigo {
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(99, 102, 241, 0.07);
     color: var(--indigo-text);
   }
 
@@ -105,6 +209,75 @@
     .card-indigo {
       background: rgba(99, 102, 241, 0.08);
     }
+
+    .card-transparent {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+
+  /* Sticky positioning for navigation cards */
+  .card.sticky {
+    position: sticky !important;
+    top: 8rem !important;
+    overflow: visible !important;
+  }
+
+  /* Code Card - Single card for code examples (no nesting) */
+  .code-card {
+    /* More transparent glass effect */
+    background: rgba(24, 24, 27, 0.35);
+    backdrop-filter: blur(40px) saturate(200%);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    border: none;
+    box-shadow: none;
+    color: var(--card-text);
+    border-radius: 1rem;
+    padding: var(--space-3);
+    margin-bottom: var(--space-6);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .code-card pre,
+  .code-card pre code {
+    /* Match regular code font styling exactly - inherit from base layer */
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    line-height: var(--leading-relaxed);
+    letter-spacing: var(--tracking-normal);
+  }
+
+  .code-card pre {
+    /* Slightly darker background for code block - maintains transparency */
+    background: rgba(0, 0, 0, 0.2);
+    padding: var(--space-3);
+    border-radius: 0.5rem;
+    border: none;
+    margin: 0;
+    overflow-x: auto;
+    color: var(--card-text);
+  }
+
+  .code-card code {
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .code-card:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .code-card {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .code-card pre {
+      background: rgba(255, 255, 255, 0.4);
+    }
   }
 
   /* Typography Utilities */
@@ -115,5 +288,593 @@
   .text-secondary {
     color: var(--card-text-secondary);
   }
+
+  /* Card Content Spacing Utilities */
+  /* Use these classes inside cards for consistent spacing */
+  .card > * + * {
+    margin-top: var(--space-4);
+  }
+
+  .card > h1:first-child,
+  .card > h2:first-child,
+  .card > h3:first-child,
+  .card > h4:first-child,
+  .card > h5:first-child,
+  .card > h6:first-child {
+    margin-top: 0;
+  }
+
+  .card > *:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Card spacing variants */
+  .card-spacing-sm > * + * {
+    margin-top: var(--space-2);
+  }
+
+  .card-spacing-lg > * + * {
+    margin-top: var(--space-6);
+  }
+
+  /* Card Vertical Padding Utilities */
+  /* Use these when you need extra top/bottom padding without header/footer */
+  .card-padding-y-extra {
+    padding-top: var(--card-padding-y-extra);
+    padding-bottom: var(--card-padding-y-extra);
+  }
+
+  .card-padding-y-extra-lg {
+    padding-top: var(--card-padding-y-extra-lg);
+    padding-bottom: var(--card-padding-y-extra-lg);
+  }
+
+  /* Individual vertical padding utilities */
+  .card-padding-top-extra {
+    padding-top: var(--card-padding-y-extra);
+  }
+
+  .card-padding-bottom-extra {
+    padding-bottom: var(--card-padding-y-extra);
+  }
+
+  .card-padding-top-extra-lg {
+    padding-top: var(--card-padding-y-extra-lg);
+  }
+
+  .card-padding-bottom-extra-lg {
+    padding-bottom: var(--card-padding-y-extra-lg);
+  }
+
+  /* Card Header, Body, Footer Sections */
+  /* Use these semantic classes for structured card layouts */
+  .card-header {
+    padding: var(--card-header-padding);
+    border-bottom: none;
+    margin: calc(var(--card-padding) * -1) calc(var(--card-padding) * -1) 0 calc(var(--card-padding) * -1);
+  }
+
+  .card-header:first-child {
+    margin-top: calc(var(--card-padding) * -1);
+    border-top-left-radius: var(--space-4);
+    border-top-right-radius: var(--space-4);
+  }
+
+  .card-header:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .card-body {
+    padding: var(--card-body-padding);
+    flex: 1;
+  }
+
+  .card-body:first-child {
+    margin-top: calc(var(--card-padding) * -1);
+  }
+
+  .card-body:last-child {
+    margin-bottom: calc(var(--card-padding) * -1);
+  }
+
+  .card-footer {
+    padding: var(--card-footer-padding);
+    border-top: none;
+    margin: 0 calc(var(--card-padding) * -1) calc(var(--card-padding) * -1) calc(var(--card-padding) * -1);
+  }
+
+  .card-footer:first-child {
+    margin-top: calc(var(--card-padding) * -1);
+    border-top: none;
+    border-bottom: none;
+  }
+
+  .card-footer:last-child {
+    margin-bottom: calc(var(--card-padding) * -1);
+    border-bottom-left-radius: var(--space-4);
+    border-bottom-right-radius: var(--space-4);
+  }
+
+  /* Small card variants */
+  .card-sm .card-header {
+    padding: var(--card-header-padding-sm);
+  }
+
+  .card-sm .card-body {
+    padding: var(--card-body-padding-sm);
+  }
+
+  .card-sm .card-footer {
+    padding: var(--card-footer-padding-sm);
+  }
+
+  /* Remove default padding when using header/body/footer */
+  .card:has(.card-header),
+  .card:has(.card-body),
+  .card:has(.card-footer) {
+    padding: 0;
+  }
+
+  /* Fallback for browsers without :has() support */
+  .card-structure {
+    padding: 0;
+  }
+
+  /* Hero Section - Completely transparent, no card background */
+  .hero-section {
+    position: relative;
+    padding-top: var(--space-40);
+    padding-bottom: var(--space-20);
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+    margin-bottom: var(--section-gap-lg);
+    text-align: center;
+    background: transparent !important;
+    overflow: visible;
+  }
+
+  /* Hero Title - Stunning multi-color gradient text with subtle 3D depth */
+  .hero-title {
+    /* Using 5 core colors with smooth transitions for stunning effect */
+    background: linear-gradient(
+      135deg,
+      #6366f1 0%,      /* Indigo */
+      #818cf8 12.5%,    /* Indigo-Purple blend */
+      #a855f7 25%,      /* Purple */
+      #c084fc 37.5%,    /* Purple-Blue blend */
+      #3b82f6 50%,      /* Blue/Info */
+      #60a5fa 62.5%,    /* Blue-Green blend */
+      #22c55e 75%,      /* Green/Success */
+      #4ade80 87.5%,    /* Green-Yellow blend */
+      #eab308 100%      /* Yellow/Warning */
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: heroGradientShift 24s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    position: relative;
+    display: inline-block;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    will-change: background-position, transform;
+    backface-visibility: hidden;
+    transform: translateZ(15px);
+    z-index: 1;
+  }
+
+  /* Subtle layered depth effect using pseudo-elements */
+  .hero-title::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    background: linear-gradient(
+      135deg,
+      rgba(99, 102, 241, 0.25) 0%,
+      rgba(168, 85, 247, 0.25) 50%,
+      rgba(34, 197, 94, 0.25) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transform: translateZ(-5px) translateY(2px) translateX(1px);
+    filter: blur(1.5px);
+    opacity: 0.5;
+  }
+
+  .hero-title::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -2;
+    background: linear-gradient(
+      135deg,
+      rgba(99, 102, 241, 0.15) 0%,
+      rgba(168, 85, 247, 0.15) 50%,
+      rgba(34, 197, 94, 0.15) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transform: translateZ(-10px) translateY(4px) translateX(2px);
+    filter: blur(3px);
+    opacity: 0.3;
+  }
+
+  /* Main glow removed - only using glow clones */
+
+  /* Hero Tagline - Subtle multi-color effect */
+  .hero-tagline {
+    background: linear-gradient(
+      90deg,
+      rgba(59, 130, 246, 1) 0%,
+      rgba(168, 85, 247, 1) 30%,
+      rgba(34, 197, 94, 1) 60%,
+      rgba(234, 179, 8, 1) 90%,
+      rgba(99, 102, 241, 1) 100%
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: heroGradientShift 20s ease infinite;
+  }
+
+  @keyframes heroGradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    25% {
+      background-position: 50% 0%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    75% {
+      background-position: 50% 100%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+
+  @keyframes heroGlowPulse1 {
+    0%, 100% {
+      transform: scale(1.0) translateZ(0);
+    }
+    50% {
+      transform: scale(1.05) translateZ(0); /* More stable, less dramatic pulse */
+    }
+  }
+
+  @keyframes heroGlowPulse2 {
+    0%, 100% {
+      transform: scale(1.0) translateZ(0);
+    }
+    50% {
+      transform: scale(1.06) translateZ(0); /* More stable, less dramatic pulse */
+    }
+  }
+
+  @keyframes heroGlowPulse3 {
+    0%, 100% {
+      transform: scale(1.0) translateZ(0);
+    }
+    50% {
+      transform: scale(1.04) translateZ(0); /* More stable, less dramatic pulse */
+    }
+  }
+
+  @keyframes heroGlowPulse4 {
+    0%, 100% {
+      transform: scale(1.0) translateZ(0);
+    }
+    50% {
+      transform: scale(1.05) translateZ(0); /* More stable, less dramatic pulse */
+    }
+  }
+
+  @keyframes heroGlowFade1 {
+    0%, 100% { opacity: 0.45; }
+    25% { opacity: 0.15; }
+    50% { opacity: 0.45; }
+    75% { opacity: 0.25; }
+  }
+
+  @keyframes heroGlowFade3 {
+    0%, 100% { opacity: 0.45; }
+    33% { opacity: 0.2; }
+    66% { opacity: 0.45; }
+  }
+
+  @keyframes heroGlowFade4 {
+    0% { opacity: 0.45; }
+    20% { opacity: 0.1; }
+    40% { opacity: 0.45; }
+    60% { opacity: 0.3; }
+    80% { opacity: 0.45; }
+    100% { opacity: 0.2; }
+  }
+
+  @keyframes heroGlowBlur1 {
+    0%, 100% { filter: blur(35px) brightness(1.8) saturate(1.4) contrast(1.1); }
+    33% { filter: blur(55px) brightness(1.8) saturate(1.4) contrast(1.1); }
+    66% { filter: blur(35px) brightness(1.8) saturate(1.4) contrast(1.1); }
+  }
+
+  @keyframes heroGlowBlur3 {
+    0%, 100% { filter: blur(40px) brightness(1.7) saturate(1.3) contrast(1.05); }
+    25% { filter: blur(60px) brightness(1.7) saturate(1.3) contrast(1.05); }
+    50% { filter: blur(40px) brightness(1.7) saturate(1.3) contrast(1.05); }
+    75% { filter: blur(50px) brightness(1.7) saturate(1.3) contrast(1.05); }
+  }
+
+  @keyframes heroRotate1 {
+    0% {
+      transform: translate(110px, -25px) rotate(45deg) scale(0.6) translateZ(0);
+    }
+    25% {
+      transform: translate(110px, -25px) rotate(180deg) scale(0.6) translateZ(0);
+    }
+    50% {
+      transform: translate(110px, -25px) rotate(315deg) scale(0.6) translateZ(0);
+    }
+    75% {
+      transform: translate(110px, -25px) rotate(90deg) scale(0.6) translateZ(0);
+    }
+    100% {
+      transform: translate(110px, -25px) rotate(45deg) scale(0.6) translateZ(0);
+    }
+  }
+
+  @keyframes heroRotate2 {
+    0% {
+      transform: translate(-100px, 40px) rotate(-55deg) scale(0.8) translateZ(0);
+    }
+    33% {
+      transform: translate(-100px, 40px) rotate(-200deg) scale(0.8) translateZ(0);
+    }
+    66% {
+      transform: translate(-100px, 40px) rotate(-350deg) scale(0.8) translateZ(0);
+    }
+    100% {
+      transform: translate(-100px, 40px) rotate(-55deg) scale(0.8) translateZ(0);
+    }
+  }
+
+  @keyframes heroRotate3 {
+    0% {
+      transform: translate(95px, 50px) rotate(125deg) scale(0.7) translateZ(0);
+    }
+    20% {
+      transform: translate(95px, 50px) rotate(270deg) scale(0.7) translateZ(0);
+    }
+    40% {
+      transform: translate(95px, 50px) rotate(45deg) scale(0.7) translateZ(0);
+    }
+    60% {
+      transform: translate(95px, 50px) rotate(200deg) scale(0.7) translateZ(0);
+    }
+    80% {
+      transform: translate(95px, 50px) rotate(350deg) scale(0.7) translateZ(0);
+    }
+    100% {
+      transform: translate(95px, 50px) rotate(125deg) scale(0.7) translateZ(0);
+    }
+  }
+
+  @keyframes heroRotate4 {
+    0% {
+      transform: translate(-85px, -40px) rotate(-128deg) scale(0.9) translateZ(0);
+    }
+    50% {
+      transform: translate(-85px, -40px) rotate(232deg) scale(0.9) translateZ(0);
+    }
+    100% {
+      transform: translate(-85px, -40px) rotate(-128deg) scale(0.9) translateZ(0);
+    }
+  }
+
+  /* Hero Title Container - Wrapper for title and glow clones */
+  .hero-title-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+  }
+
+
+  /* Glow wrapper */
+  .hero-glow-wrapper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -3;
+    pointer-events: none;
+    transform-origin: center center;
+  }
+
+  /* Base glow clone styles */
+  .hero-glow-clone {
+    position: relative;
+    z-index: -3;
+    background: linear-gradient(
+      45deg,
+      #6366f1 0%,
+      #818cf8 20%,
+      #a855f7 40%,
+      #3b82f6 60%,
+      #22c55e 80%,
+      #eab308 100%
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: blur(35px) brightness(1.8) saturate(1.4) contrast(1.1);
+    opacity: 0.45; /* Less transparent */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    will-change: filter, opacity, transform, background-position;
+    backface-visibility: hidden;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    white-space: nowrap;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    line-height: var(--leading-tight);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tighter);
+    transition: filter 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* No hover effects on glow clones - they stay as they are */
+
+  /* Random direction glow clones - positioned in various directions with smooth rotation, scale, and long looping animations */
+  .hero-glow-wrapper:nth-child(2) {
+    animation: heroRotate1 16s ease-in-out infinite;
+    transform-origin: 30% 40%;
+  }
+
+  .hero-glow-wrapper:nth-child(3) {
+    animation: heroRotate2 20s ease-in-out infinite;
+    transform-origin: 70% 60%;
+  }
+
+  .hero-glow-wrapper:nth-child(4) {
+    animation: heroRotate3 14s ease-in-out infinite;
+    transform-origin: 45% 25%;
+  }
+
+  .hero-glow-wrapper:nth-child(5) {
+    animation: heroRotate4 18s ease-in-out infinite;
+    transform-origin: 55% 75%;
+  }
+
+  /* No-blur glow wrappers - positioned same as blurred ones but with different scales */
+  @keyframes heroRotate1NoBlur {
+    0%, 100% {
+      transform: translate(80px, -60px) rotate(15deg) scale(0.9) translateZ(0);
+    }
+    50% {
+      transform: translate(80px, -60px) rotate(25deg) scale(0.9) translateZ(0);
+    }
+  }
+
+  @keyframes heroRotate2NoBlur {
+    0%, 100% {
+      transform: translate(-90px, 50px) rotate(-25deg) scale(0.85) translateZ(0);
+    }
+    50% {
+      transform: translate(-90px, 50px) rotate(-15deg) scale(0.85) translateZ(0);
+    }
+  }
+
+  @keyframes heroRotate3NoBlur {
+    0%, 100% {
+      transform: translate(70px, 80px) rotate(35deg) scale(1.0) translateZ(0);
+    }
+    50% {
+      transform: translate(70px, 80px) rotate(45deg) scale(1.0) translateZ(0);
+    }
+  }
+
+  @keyframes heroRotate4NoBlur {
+    0%, 100% {
+      transform: translate(-70px, -80px) rotate(-18deg) scale(0.95) translateZ(0);
+    }
+    50% {
+      transform: translate(-70px, -80px) rotate(-8deg) scale(0.95) translateZ(0);
+    }
+  }
+
+  .hero-glow-wrapper.hero-glow-no-blur:nth-child(6) {
+    animation: heroRotate1NoBlur 16s ease-in-out infinite;
+  }
+
+  .hero-glow-wrapper.hero-glow-no-blur:nth-child(7) {
+    animation: heroRotate2NoBlur 20s ease-in-out infinite;
+  }
+
+  .hero-glow-wrapper.hero-glow-no-blur:nth-child(8) {
+    animation: heroRotate3NoBlur 14s ease-in-out infinite;
+  }
+
+  .hero-glow-wrapper.hero-glow-no-blur:nth-child(9) {
+    animation: heroRotate4NoBlur 18s ease-in-out infinite;
+  }
+
+  /* Clones without blur - transparent, sharp gradient text */
+  .hero-glow-clone-no-blur {
+    filter: none !important;
+    opacity: 0.15;
+    mix-blend-mode: normal;
+  }
+
+  .hero-glow-clone-no-blur.hero-glow-1 {
+    animation: 
+      heroGradientShift 30s cubic-bezier(0.4, 0, 0.6, 1) infinite reverse,
+      heroGlowPulse1 16s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .hero-glow-clone-no-blur.hero-glow-2 {
+    animation: 
+      heroGradientShift 36s cubic-bezier(0.4, 0, 0.6, 1) infinite,
+      heroGlowPulse2 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .hero-glow-clone-no-blur.hero-glow-3 {
+    animation: 
+      heroGradientShift 26s cubic-bezier(0.4, 0, 0.6, 1) infinite reverse,
+      heroGlowPulse3 14s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .hero-glow-clone-no-blur.hero-glow-4 {
+    animation: 
+      heroGradientShift 34s cubic-bezier(0.4, 0, 0.6, 1) infinite,
+      heroGlowPulse4 18s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .hero-glow-1 {
+    animation: 
+      heroGradientShift 30s cubic-bezier(0.4, 0, 0.6, 1) infinite reverse,
+      heroGlowPulse1 16s cubic-bezier(0.4, 0, 0.2, 1) infinite,
+      heroGlowFade1 12s ease-in-out infinite,
+      heroGlowBlur1 14s ease-in-out infinite;
+  }
+
+  .hero-glow-2 {
+    animation: 
+      heroGradientShift 36s cubic-bezier(0.4, 0, 0.6, 1) infinite,
+      heroGlowPulse2 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .hero-glow-3 {
+    animation: 
+      heroGradientShift 26s cubic-bezier(0.4, 0, 0.6, 1) infinite reverse,
+      heroGlowPulse3 14s cubic-bezier(0.4, 0, 0.2, 1) infinite,
+      heroGlowFade3 18s ease-in-out infinite,
+      heroGlowBlur3 16s ease-in-out infinite;
+  }
+
+  .hero-glow-4 {
+    animation: 
+      heroGradientShift 34s cubic-bezier(0.4, 0, 0.6, 1) infinite,
+      heroGlowPulse4 18s cubic-bezier(0.4, 0, 0.2, 1) infinite,
+      heroGlowFade4 15s ease-in-out infinite;
+    filter: blur(38px) brightness(1.6) saturate(1.2) contrast(1.05);
+  }
+
+  @media (prefers-color-scheme: light) {
+    .hero-glow-clone {
+      opacity: 0.35; /* Less transparent for light mode */
+    }
+  }
+
 }
 

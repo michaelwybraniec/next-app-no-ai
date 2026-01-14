@@ -22,7 +22,7 @@ export default function PostCard({ slug, title, description }: PostCardProps) {
       href={`/posts/${slug}`}
       className="card block transition-opacity hover:opacity-80"
     >
-      <h3 className="text-lg font-semibold text-primary mb-1.5">{displayTitle}</h3>
+      <h3 className="text-lg font-semibold text-primary">{displayTitle}</h3>
       <p className="text-secondary text-sm">{displayDescription}</p>
     </Link>
   );
